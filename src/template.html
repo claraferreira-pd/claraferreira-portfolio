@@ -140,6 +140,7 @@ footer{grid-template-columns:1fr;row-gap:20px}footer .fimg{justify-self:start;ma
 <div class="stick"><img class="img" src="{{PORTRAIT}}" alt="Portrait of Clara Ferreira, smiling outdoors"></div>
 <section class="sec"><div class="col">
 <h2 class="serif">Projects</h2>
+<article class="row rule proj"><div><h3 class="serif">Design Confidence Checker</h3><p class="sum">An AI quality gate that reviews every design before it reaches the client, and lets designers overrule it. Quality cancellations fell 60%, and revision requests fell 45%.</p><a class="btn" href="#checker" data-go="checker">See project <span class="ar">→</span></a></div><a href="#checker" data-go="checker" aria-hidden="true" tabindex="-1"><img class="thumb-proj" src="{{D_THUMB}}" alt=""></a></article>
 <article class="row rule proj"><div><h3 class="serif">Subscription Management</h3><p class="sum">Backup payment methods and a plan hub built to scale. Failed payments fell 82%, and accounts in dunning fell 84%.</p><a class="btn" href="#billing" data-go="billing">See project <span class="ar">→</span></a></div><a href="#billing" data-go="billing" aria-hidden="true" tabindex="-1"><img class="thumb-proj" src="{{B_THUMB}}" alt=""></a></article>
 <article class="row rule proj"><div><h3 class="serif">Catalog Manager</h3><p class="sum">Operations teams needed engineers every time a reward catalog changed. I designed a manager they could run on their own, and development tickets dropped 20%.</p><span class="btn soon">Case study coming soon</span></div></article>
 <article class="row rule proj"><div><h3 class="serif">Financial Admin</h3><p class="sum">I led discovery for one platform to replace scattered payment processes. Operational incidents fell 60%, and it later became a product of its own.</p><span class="btn soon">Case study coming soon</span></div></article>
@@ -185,7 +186,7 @@ footer{grid-template-columns:1fr;row-gap:20px}footer .fimg{justify-self:start;ma
 </div>
 
 <script>
-function show(p){document.querySelectorAll('.page').forEach(function(e){e.classList.toggle('on',e.id===p)});window.scrollTo({top:0,behavior:'instant'});placeStick();reveal();if(p==='billing'){loadProto();requestAnimationFrame(fitProto)}}
+function show(p){document.querySelectorAll('.page').forEach(function(e){e.classList.toggle('on',e.id===p)});window.scrollTo({top:0,behavior:'instant'});placeStick();reveal();if(p==='billing'){loadProto();requestAnimationFrame(fitProto)}if(p==='checker'){loadDcc();requestAnimationFrame(fitDcc)}}
 var busy=false,veil=document.querySelector('.veil');
 function go(p){
   var out=document.querySelector('.page.on');
@@ -224,6 +225,13 @@ function fitProto(){var st=document.querySelector('#billing .stage');if(!st||st.
   sc.style.transform='none';var w=fr.offsetWidth,h=fr.offsetHeight;if(!w)return;var s=Math.min(1,st.clientWidth/w);
   sz.style.width=Math.round(w*s)+'px';sz.style.height=Math.round(h*s)+'px';sc.style.transform='scale('+s+')'}
 window.addEventListener('resize',fitProto);
+/* checker prototype: separate static files in /checker, scaled to fit */
+function loadDcc(){var f=document.getElementById('dcc-iframe');if(f&&!f.getAttribute('src'))f.setAttribute('src',f.getAttribute('data-src'))}
+function fitDcc(){var st=document.querySelector('#checker .stage');if(!st||st.offsetParent===null)return;
+  var fr=document.getElementById('dcc-frame'),sz=document.getElementById('dcc-sizer'),sc=document.getElementById('dcc-scaler');
+  sc.style.transform='none';var w=fr.offsetWidth,h=fr.offsetHeight;if(!w)return;var k=Math.min(1,st.clientWidth/w);
+  sz.style.width=Math.round(w*k)+'px';sz.style.height=Math.round(h*k)+'px';sc.style.transform='scale('+k+')'}
+window.addEventListener('resize',fitDcc);
 document.querySelectorAll('[data-dev]').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('[data-dev]').forEach(function(x){x.classList.toggle('on',x===b)});
   var fr=document.getElementById('proto-frame'),d=b.getAttribute('data-dev');fr.classList.toggle('mobile',d==='mobile');fr.classList.toggle('desktop',d==='desktop');fitProto()})});

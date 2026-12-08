@@ -1,0 +1,1378 @@
+/* Aurora 3.0 — generated from tokens.json */
+:root, [data-theme="light"] {
+  --text-primary: var(--gray-900); /* Headings and primary body copy. On bg-primary: 17.7:1 light, 17.3:1 dark. */
+  --text-primary_on-brand: var(--base-white); /* Primary text on brand-solid and brand-section backgrounds. Use on bg-brand-solid and bg-brand-section. */
+  --text-secondary: var(--gray-700); /* Labels, secondary headings and form field labels. On bg-primary: 10.5:1 light, 12.1:1 dark. */
+  --text-secondary_hover: var(--gray-800); /* Hover state of secondary text links and labels. On bg-primary: 16.0:1 light, 16.0:1 dark. */
+  --text-secondary_on-brand: var(--brand-primary-100); /* Secondary text on brand backgrounds. On bg-brand-solid: 5.2:1 light, 5.4:1 dark; passes on bg-brand-section in both modes. Light moved from brand-primary-200 to brand-primary-100, dark from gray-dark-300 to gray-dark-100. Differs from the Figma variable; update Figma to match. */
+  --text-tertiary: var(--gray-600); /* Supporting text, descriptions and helper copy. On bg-primary: 7.7:1 light, 6.4:1 dark. */
+  --text-tertiary_hover: var(--gray-700); /* Hover state of tertiary text links. On bg-primary: 10.5:1 light, 12.1:1 dark. */
+  --text-tertiary_on-brand: var(--brand-primary-100); /* Supporting text on brand backgrounds. On bg-brand-solid: 5.2:1 light, 5.2:1 dark; passes on bg-brand-section in both modes. Light moved from brand-primary-200 to brand-primary-100, dark from gray-dark-400 to gray-dark-200. Differs from the Figma variable; update Figma to match. */
+  --text-quaternary: var(--gray-500); /* Subtle metadata such as timestamps and captions. On bg-primary: 5.0:1 light, 6.4:1 dark. */
+  --text-quaternary_on-brand: var(--brand-primary-100); /* Subtle metadata on brand backgrounds; shares its values with text-tertiary_on-brand, the lightest range that passes on purple. On bg-brand-solid: 5.2:1 in both modes. Light moved from brand-primary-300, dark from gray-dark-400. Differs from the Figma variable; update Figma to match. */
+  --text-white: var(--base-white); /* Text that stays white in both modes, for solid fills only. Use it on bg-brand-solid, bg-brand-solid_hover, bg-primary-solid, bg-secondary-solid, bg-brand-section, bg-error-solid, bg-warning-solid and bg-success-solid, all at 4.5:1 or more. */
+  --text-disabled: var(--gray-500); /* Text in disabled controls. On bg-primary: 5.0:1 light, 5.3:1 dark. */
+  --text-placeholder: var(--gray-500); /* Placeholder text in inputs. On bg-primary: 5.0:1 light, 6.4:1 dark. */
+  --text-placeholder_subtle: var(--text-placeholder); /* Placeholder text in verification code and other subtle inputs. Aliased to text-placeholder (5.0:1 light, 6.4:1 dark) instead of its Figma values gray-300 and gray-dark-700, which reached only 1.5:1. Differs from the Figma variable; update Figma to match. */
+  --text-brand-primary: var(--brand-primary-900); /* Brand-colored headings. On bg-primary: 11.6:1 light, 17.3:1 dark. */
+  --text-brand-secondary: var(--brand-primary-700); /* Brand-colored labels and accents. On bg-primary: 7.7:1 light, 12.1:1 dark. */
+  --text-brand-tertiary: var(--brand-primary-600); /* Brand-colored links and supporting accents. On bg-primary: 6.2:1 light, 6.4:1 dark. */
+  --text-brand-tertiary_alt: var(--brand-primary-600); /* Brand-colored accent that turns neutral in dark mode. On bg-primary: 6.2:1 light, 17.3:1 dark. */
+  --text-error-primary: var(--error-600); /* Error messages and destructive helper text. On bg-primary: 4.8:1 light, 6.8:1 dark. */
+  --text-warning-primary: var(--warning-700); /* Warning messages. On bg-primary: 5.4:1 light, 10.2:1 dark. Light value moved from warning-600 (3.5:1) to warning-700. Differs from the Figma variable; update Figma to match. */
+  --text-success-primary: var(--success-700); /* Success messages. On bg-primary: 5.7:1 light, 9.3:1 dark. Light value moved from success-600 (3.9:1) to success-700. Differs from the Figma variable; update Figma to match. */
+  --border-primary: var(--gray-300); /* Default border for inputs, checkboxes and secondary buttons. */
+  --border-secondary: var(--gray-200); /* Dividers and card borders. */
+  --border-tertiary: var(--gray-100); /* Subtle dividers, such as in tables. */
+  --border-disabled: var(--gray-300); /* Borders of disabled controls. */
+  --border-disabled_subtle: var(--gray-200); /* Subtle borders of disabled controls. */
+  --border-brand: var(--brand-primary-300); /* Focused input borders. */
+  --border-brand-solid: var(--brand-primary-600); /* Solid brand borders, such as checked radio and checkbox controls. */
+  --border-brand-solid_alt: var(--brand-primary-600); /* Solid brand border that turns neutral in dark mode. */
+  --border-error: var(--error-300); /* Input borders in an error state. */
+  --border-error-solid: var(--error-600); /* Solid error borders. */
+  --fg-primary: var(--gray-900); /* Highest-contrast icons and marks. On bg-primary: 17.7:1 light, 18.9:1 dark. */
+  --fg-secondary: var(--gray-700); /* Secondary icons. On bg-primary: 10.5:1 light, 12.1:1 dark. */
+  --fg-secondary_hover: var(--gray-800); /* Hover state of secondary icons. On bg-primary: 16.0:1 light, 16.0:1 dark. */
+  --fg-tertiary: var(--gray-600); /* Tertiary icons. On bg-primary: 7.7:1 light, 6.4:1 dark. */
+  --fg-tertiary_hover: var(--gray-700); /* Hover state of tertiary icons. On bg-primary: 10.5:1 light, 12.1:1 dark. */
+  --fg-quaternary: var(--gray-500); /* Default icons in inputs, buttons and help tooltips. On bg-primary: 5.0:1 light, 6.4:1 dark. */
+  --fg-quaternary_hover: var(--gray-600); /* Hover state of quaternary icons. On bg-primary: 7.7:1 light, 12.1:1 dark. */
+  --fg-quinary: var(--gray-500); /* Subtle icons, such as chevrons in breadcrumbs, on bg-primary: 5.0:1 light, 5.3:1 dark. Light moved from gray-400 (2.6:1). Differs from the Figma variable; update Figma to match. */
+  --fg-quinary_hover: var(--gray-600); /* Hover state of quinary icons on bg-primary: 7.7:1 light. Light moved from gray-500 so hover stays darker than fg-quinary. Differs from the Figma variable; update Figma to match. */
+  --fg-senary: var(--gray-300); /* Decorative marks only, such as dot separators that carry no meaning; WCAG exempts them, so this keeps its Figma value and stays below 4.5:1 on bg-primary (1.5:1 light, 3.2:1 dark). */
+  --fg-white: var(--base-white); /* Icons that stay white in both modes, for solid fills only. Use it on bg-brand-solid, bg-brand-solid_hover, bg-primary-solid, bg-secondary-solid, bg-brand-section, bg-error-solid, bg-warning-solid and bg-success-solid, all at 4.5:1 or more. */
+  --fg-disabled: var(--gray-400); /* Icons in disabled controls. On bg-primary: 2.6:1 light, 5.3:1 dark. Below the WCAG floor by design; use only for decorative or disabled content. */
+  --fg-disabled_subtle: var(--gray-300); /* Subtle marks in disabled controls, such as disabled checkbox ticks; WCAG exempts disabled controls, so this keeps its Figma value and stays below 4.5:1 on bg-primary (1.5:1 light, 3.2:1 dark). */
+  --fg-brand-primary: var(--brand-primary-600); /* Brand icons and progress fills on bg-primary: 6.2:1 light, 6.7:1 dark. Dark moved from brand-primary-500 (4.2:1). Differs from the Figma variable; update Figma to match. */
+  --fg-brand-primary_alt: var(--brand-primary-600); /* Brand marks such as active tab underlines, on bg-primary: 6.2:1 light, 6.7:1 dark. Dark moved from brand-primary-500 (4.2:1). Differs from the Figma variable; update Figma to match. */
+  --fg-brand-secondary: var(--brand-primary-500); /* Secondary brand marks, such as accents in illustrations, on bg-primary: 4.9:1 light, 6.7:1 dark. Dark moved from brand-primary-500 (4.2:1). Differs from the Figma variable; update Figma to match. */
+  --fg-error-primary: var(--error-600); /* Error icons. On bg-primary: 4.8:1 light, 5.0:1 dark. */
+  --fg-error-secondary: var(--error-600); /* Secondary error marks on bg-primary: 4.8:1 light, 6.8:1 dark. Light moved from error-500 (3.8:1); it now matches fg-error-primary in light mode. Differs from the Figma variable; update Figma to match. */
+  --fg-warning-primary: var(--warning-700); /* Warning icons on bg-primary: 5.4:1 light. Light moved from warning-600 (3.5:1). Differs from the Figma variable; update Figma to match. */
+  --fg-warning-secondary: var(--warning-700); /* Secondary warning marks on bg-primary: 5.4:1 light. Light moved from warning-500 (2.4:1); on white only 700 and darker pass, so it matches fg-warning-primary in light mode. Differs from the Figma variable; update Figma to match. */
+  --fg-success-primary: var(--success-700); /* Success icons on bg-primary: 5.7:1 light. Light moved from success-600 (3.9:1). Differs from the Figma variable; update Figma to match. */
+  --fg-success-secondary: var(--success-700); /* Secondary success marks, such as online dots, on bg-primary: 5.7:1 light. Light moved from success-500 (2.8:1); it matches fg-success-primary in light mode. Differs from the Figma variable; update Figma to match. */
+  --bg-primary: var(--base-white); /* Default page and surface background. */
+  --bg-primary_alt: var(--base-white); /* Alternate primary background that shifts to bg-secondary in dark mode. */
+  --bg-primary_hover: var(--gray-50); /* Hover state of rows and items on bg-primary. */
+  --bg-primary-solid: var(--gray-950); /* Inverted solid surface, such as tooltips. */
+  --bg-secondary: var(--gray-50); /* Secondary surfaces that contrast with bg-primary, such as page sections. */
+  --bg-secondary_alt: var(--gray-50); /* Alternate secondary background that shifts to bg-primary in dark mode. */
+  --bg-secondary_hover: var(--gray-100); /* Hover state on bg-secondary. */
+  --bg-secondary_subtle: var(--gray-25); /* Very subtle secondary surface. */
+  --bg-secondary-solid: var(--gray-600); /* Solid neutral fills, such as dots and indicators. */
+  --bg-tertiary: var(--gray-100); /* Tertiary surfaces, such as toggle tracks. */
+  --bg-quaternary: var(--gray-200); /* Quaternary surfaces, such as slider tracks. */
+  --bg-active: var(--gray-50); /* Selected rows and menu items. */
+  --bg-disabled: var(--gray-100); /* Disabled control fills. */
+  --bg-disabled_subtle: var(--gray-50); /* Subtle disabled fills, such as disabled inputs. */
+  --bg-overlay: #0c111d; /* Modal backdrop color; apply with opacity. */
+  --bg-brand-primary: var(--brand-primary-50); /* Light brand fill, such as brand badges and check icons. */
+  --bg-brand-primary_alt: var(--brand-primary-50); /* Light brand fill that turns neutral in dark mode. */
+  --bg-brand-secondary: var(--brand-primary-100); /* Stronger light brand fill, such as featured icon backgrounds. */
+  --bg-brand-solid: var(--brand-primary-600); /* Solid brand fill, such as toggles and messages. */
+  --bg-brand-solid_hover: var(--brand-primary-700); /* Hover state of solid brand fills. */
+  --bg-brand-section: var(--brand-primary-800); /* Brand section background, such as CTA and footer sections. */
+  --bg-brand-section_subtle: var(--brand-primary-700); /* Subtler brand section background. */
+  --bg-error-primary: var(--error-50); /* Light error fill. */
+  --bg-error-secondary: var(--error-100); /* Stronger light error fill. */
+  --bg-error-solid: var(--error-600); /* Solid error fill. */
+  --bg-warning-primary: var(--warning-50); /* Light warning fill. */
+  --bg-warning-secondary: var(--warning-100); /* Stronger light warning fill. */
+  --bg-warning-solid: var(--warning-700); /* Solid warning fill, such as warning badges and buttons. Carries text-white at 5.4:1 in both modes. Moved from warning-600 (3.5:1 with white) to warning-700. Differs from the Figma variable; update Figma to match. */
+  --bg-success-primary: var(--success-50); /* Light success fill. */
+  --bg-success-secondary: var(--success-100); /* Stronger light success fill. */
+  --bg-success-solid: var(--success-700); /* Solid success fill, such as success badges and buttons. Carries text-white at 5.7:1 in both modes. Moved from success-600 (3.9:1 with white) to success-700. Differs from the Figma variable; update Figma to match. */
+  --type-card-background: var(--brand-primary-50); /* Background of type cards (Aurora-specific). */
+  --alpha-white-10: rgba(255, 255, 255, 0.1); /* Alpha overlay: alpha white 10. */
+  --alpha-white-20: rgba(255, 255, 255, 0.2); /* Alpha overlay: alpha white 20. */
+  --alpha-white-30: rgba(255, 255, 255, 0.3); /* Alpha overlay: alpha white 30. */
+  --alpha-white-40: rgba(255, 255, 255, 0.4); /* Alpha overlay: alpha white 40. */
+  --alpha-white-50: rgba(255, 255, 255, 0.5); /* Alpha overlay: alpha white 50. */
+  --alpha-white-60: rgba(255, 255, 255, 0.6); /* Alpha overlay: alpha white 60. */
+  --alpha-white-70: rgba(255, 255, 255, 0.7); /* Alpha overlay: alpha white 70. */
+  --alpha-white-80: rgba(255, 255, 255, 0.8); /* Alpha overlay: alpha white 80. */
+  --alpha-white-90: rgba(255, 255, 255, 0.9); /* Alpha overlay: alpha white 90. */
+  --alpha-white-100: #ffffff; /* Alpha overlay: alpha white 100. */
+  --alpha-black-10: rgba(0, 0, 0, 0.1); /* Alpha overlay: alpha black 10. */
+  --alpha-black-20: rgba(0, 0, 0, 0.2); /* Alpha overlay: alpha black 20. */
+  --alpha-black-30: rgba(0, 0, 0, 0.3); /* Alpha overlay: alpha black 30. */
+  --alpha-black-40: rgba(0, 0, 0, 0.4); /* Alpha overlay: alpha black 40. */
+  --alpha-black-50: rgba(0, 0, 0, 0.5); /* Alpha overlay: alpha black 50. */
+  --alpha-black-60: rgba(0, 0, 0, 0.6); /* Alpha overlay: alpha black 60. */
+  --alpha-black-70: rgba(0, 0, 0, 0.7); /* Alpha overlay: alpha black 70. */
+  --alpha-black-80: rgba(0, 0, 0, 0.8); /* Alpha overlay: alpha black 80. */
+  --alpha-black-90: rgba(0, 0, 0, 0.9); /* Alpha overlay: alpha black 90. */
+  --alpha-black-100: #000000; /* Alpha overlay: alpha black 100. */
+  --utility-gray-50: var(--gray-50); /* Utility color for badges, tags, charts and illustrations: utility gray 50. */
+  --utility-gray-100: var(--gray-100); /* Utility color for badges, tags, charts and illustrations: utility gray 100. */
+  --utility-gray-200: var(--gray-200); /* Utility color for badges, tags, charts and illustrations: utility gray 200. */
+  --utility-gray-300: var(--gray-300); /* Utility color for badges, tags, charts and illustrations: utility gray 300. */
+  --utility-gray-400: var(--gray-400); /* Utility color for badges, tags, charts and illustrations: utility gray 400. */
+  --utility-gray-500: var(--gray-500); /* Utility color for badges, tags, charts and illustrations: utility gray 500. */
+  --utility-gray-600: var(--gray-600); /* Utility color for badges, tags, charts and illustrations: utility gray 600. */
+  --utility-gray-700: var(--gray-700); /* Utility color for badges, tags, charts and illustrations: utility gray 700. */
+  --utility-gray-800: var(--gray-800); /* Utility color for badges, tags, charts and illustrations: utility gray 800. */
+  --utility-gray-900: var(--gray-900); /* Utility color for badges, tags, charts and illustrations: utility gray 900. */
+  --utility-brand-primary-purple-50: var(--brand-primary-50); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 50. */
+  --utility-brand-primary-purple-100: var(--brand-primary-100); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 100. */
+  --utility-brand-primary-purple-200: var(--brand-primary-200); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 200. */
+  --utility-brand-primary-purple-300: var(--brand-primary-300); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 300. */
+  --utility-brand-primary-purple-400: var(--brand-primary-400); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 400. */
+  --utility-brand-primary-purple-500: var(--brand-primary-500); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 500. */
+  --utility-brand-primary-purple-600: var(--brand-primary-600); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 600. */
+  --utility-brand-primary-purple-700: var(--brand-primary-700); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 700. */
+  --utility-brand-primary-purple-800: var(--brand-primary-800); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 800. */
+  --utility-brand-primary-purple-900: var(--brand-primary-900); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 900. */
+  --utility-brand-secondary-green-50: var(--brand-secondary-50); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 50. */
+  --utility-brand-secondary-green-100: var(--brand-secondary-100); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 100. */
+  --utility-brand-secondary-green-200: var(--brand-secondary-200); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 200. */
+  --utility-brand-secondary-green-300: var(--brand-secondary-300); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 300. */
+  --utility-brand-secondary-green-400: var(--brand-secondary-400); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 400. */
+  --utility-brand-secondary-green-500: var(--brand-secondary-500); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 500. */
+  --utility-brand-secondary-green-600: var(--brand-secondary-600); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 600. */
+  --utility-brand-secondary-green-700: var(--brand-secondary-700); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 700. */
+  --utility-brand-secondary-green-800: var(--brand-secondary-800); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 800. */
+  --utility-brand-secondary-green-900: var(--brand-secondary-900); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 900. */
+  --utility-brand-primary-purple-50_alt: var(--brand-primary-50); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 50 alt (alt state/variant). */
+  --utility-brand-primary-purple-100_alt: var(--brand-primary-100); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 100 alt (alt state/variant). */
+  --utility-brand-primary-purple-200_alt: var(--brand-primary-200); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 200 alt (alt state/variant). */
+  --utility-brand-primary-purple-300_alt: var(--brand-primary-300); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 300 alt (alt state/variant). */
+  --utility-brand-primary-purple-400_alt: var(--brand-primary-400); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 400 alt (alt state/variant). */
+  --utility-brand-primary-purple-500_alt: var(--brand-primary-500); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 500 alt (alt state/variant). */
+  --utility-brand-primary-purple-600_alt: var(--brand-primary-600); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 600 alt (alt state/variant). */
+  --utility-brand-primary-purple-700_alt: var(--brand-primary-700); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 700 alt (alt state/variant). */
+  --utility-brand-primary-purple-800_alt: var(--brand-primary-800); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 800 alt (alt state/variant). */
+  --utility-brand-primary-purple-900_alt: var(--brand-primary-900); /* Utility color for badges, tags, charts and illustrations: utility brand primary purple 900 alt (alt state/variant). */
+  --utility-brand-secondary-green-50_alt: var(--brand-secondary-50); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 50 alt (alt state/variant). */
+  --utility-brand-secondary-green-100_alt: var(--brand-secondary-100); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 100 alt (alt state/variant). */
+  --utility-brand-secondary-green-200_alt: var(--brand-secondary-200); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 200 alt (alt state/variant). */
+  --utility-brand-secondary-green-300_alt: var(--brand-secondary-300); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 300 alt (alt state/variant). */
+  --utility-brand-secondary-green-400_alt: var(--brand-secondary-400); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 400 alt (alt state/variant). */
+  --utility-brand-secondary-green-500_alt: var(--brand-secondary-500); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 500 alt (alt state/variant). */
+  --utility-brand-secondary-green-600_alt: var(--brand-secondary-600); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 600 alt (alt state/variant). */
+  --utility-brand-secondary-green-700_alt: var(--brand-secondary-700); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 700 alt (alt state/variant). */
+  --utility-brand-secondary-green-800_alt: var(--brand-secondary-800); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 800 alt (alt state/variant). */
+  --utility-brand-secondary-green-900_alt: var(--brand-secondary-900); /* Utility color for badges, tags, charts and illustrations: utility brand secondary green 900 alt (alt state/variant). */
+  --utility-error-50: var(--error-50); /* Utility color for badges, tags, charts and illustrations: utility error 50. */
+  --utility-error-100: var(--error-100); /* Utility color for badges, tags, charts and illustrations: utility error 100. */
+  --utility-error-200: var(--error-200); /* Utility color for badges, tags, charts and illustrations: utility error 200. */
+  --utility-error-300: var(--error-300); /* Utility color for badges, tags, charts and illustrations: utility error 300. */
+  --utility-error-400: var(--error-400); /* Utility color for badges, tags, charts and illustrations: utility error 400. */
+  --utility-error-500: var(--error-500); /* Utility color for badges, tags, charts and illustrations: utility error 500. */
+  --utility-error-600: var(--error-600); /* Utility color for badges, tags, charts and illustrations: utility error 600. */
+  --utility-error-700: var(--error-700); /* Utility color for badges, tags, charts and illustrations: utility error 700. */
+  --utility-warning-50: var(--warning-50); /* Utility color for badges, tags, charts and illustrations: utility warning 50. */
+  --utility-warning-100: var(--warning-100); /* Utility color for badges, tags, charts and illustrations: utility warning 100. */
+  --utility-warning-200: var(--warning-200); /* Utility color for badges, tags, charts and illustrations: utility warning 200. */
+  --utility-warning-300: var(--warning-300); /* Utility color for badges, tags, charts and illustrations: utility warning 300. */
+  --utility-warning-400: var(--warning-400); /* Utility color for badges, tags, charts and illustrations: utility warning 400. */
+  --utility-warning-500: var(--warning-500); /* Utility color for badges, tags, charts and illustrations: utility warning 500. */
+  --utility-warning-600: var(--warning-600); /* Utility color for badges, tags, charts and illustrations: utility warning 600. */
+  --utility-warning-700: var(--warning-700); /* Utility color for badges, tags, charts and illustrations: utility warning 700. */
+  --utility-success-50: var(--success-50); /* Utility color for badges, tags, charts and illustrations: utility success 50. */
+  --utility-success-100: var(--success-100); /* Utility color for badges, tags, charts and illustrations: utility success 100. */
+  --utility-success-200: var(--success-200); /* Utility color for badges, tags, charts and illustrations: utility success 200. */
+  --utility-success-300: var(--success-300); /* Utility color for badges, tags, charts and illustrations: utility success 300. */
+  --utility-success-400: var(--success-400); /* Utility color for badges, tags, charts and illustrations: utility success 400. */
+  --utility-success-500: var(--success-500); /* Utility color for badges, tags, charts and illustrations: utility success 500. */
+  --utility-success-600: var(--success-600); /* Utility color for badges, tags, charts and illustrations: utility success 600. */
+  --utility-success-700: var(--success-700); /* Utility color for badges, tags, charts and illustrations: utility success 700. */
+  --brand-logo-text: #252323; /* Wordmark color of the NLC logo. */
+  --brand-logo-arrow: #7600ff; /* Arrow mark color of the NLC logo; fixed in both modes. */
+  --button-primary-fg: var(--base-white); /* Component color for Buttons: button primary fg. */
+  --button-primary-fg_hover: var(--base-white); /* Component color for Buttons: button primary fg hover (hover state/variant). */
+  --button-primary-bg: var(--brand-primary-600); /* Component color for Buttons: button primary bg. */
+  --button-primary-bg_hover: var(--brand-primary-700); /* Component color for Buttons: button primary bg hover (hover state/variant). */
+  --button-primary-border: var(--brand-primary-600); /* Component color for Buttons: button primary border. */
+  --button-primary-border_hover: var(--brand-primary-700); /* Component color for Buttons: button primary border hover (hover state/variant). */
+  --button-secondary-fg: var(--gray-700); /* Component color for Buttons: button secondary fg. */
+  --button-secondary-fg_hover: var(--gray-800); /* Component color for Buttons: button secondary fg hover (hover state/variant). */
+  --button-secondary-bg: var(--base-white); /* Component color for Buttons: button secondary bg. */
+  --button-secondary-bg_hover: var(--gray-50); /* Component color for Buttons: button secondary bg hover (hover state/variant). */
+  --button-secondary-border: var(--gray-300); /* Component color for Buttons: button secondary border. */
+  --button-secondary-border_hover: var(--gray-300); /* Component color for Buttons: button secondary border hover (hover state/variant). */
+  --button-secondary-color-fg: var(--brand-primary-700); /* Component color for Buttons: button secondary color fg. */
+  --button-secondary-color-fg_hover: var(--brand-primary-800); /* Component color for Buttons: button secondary color fg hover (hover state/variant). */
+  --button-secondary-color-bg: var(--base-white); /* Component color for Buttons: button secondary color bg. */
+  --button-secondary-color-bg_hover: var(--brand-primary-50); /* Component color for Buttons: button secondary color bg hover (hover state/variant). */
+  --button-secondary-color-border: var(--brand-primary-300); /* Component color for Buttons: button secondary color border. */
+  --button-secondary-color-border_hover: var(--brand-primary-300); /* Component color for Buttons: button secondary color border hover (hover state/variant). */
+  --button-tertiary-fg: var(--gray-600); /* Component color for Buttons: button tertiary fg. */
+  --button-tertiary-fg_hover: var(--gray-700); /* Component color for Buttons: button tertiary fg hover (hover state/variant). */
+  --button-tertiary-bg_hover: var(--gray-50); /* Component color for Buttons: button tertiary bg hover (hover state/variant). */
+  --button-tertiary-color-fg: var(--brand-primary-700); /* Component color for Buttons: button tertiary color fg. */
+  --button-tertiary-color-fg_hover: var(--brand-primary-800); /* Component color for Buttons: button tertiary color fg hover (hover state/variant). */
+  --button-tertiary-color-bg_hover: var(--brand-primary-50); /* Component color for Buttons: button tertiary color bg hover (hover state/variant). */
+  --button-primary-error-fg: var(--base-white); /* Component color for Buttons: button primary error fg. */
+  --button-primary-error-fg_hover: var(--base-white); /* Component color for Buttons: button primary error fg hover (hover state/variant). */
+  --button-primary-error-bg: var(--error-600); /* Component color for Buttons: button primary error bg. */
+  --button-primary-error-bg_hover: var(--error-700); /* Component color for Buttons: button primary error bg hover (hover state/variant). */
+  --button-primary-error-border: var(--error-600); /* Component color for Buttons: button primary error border. */
+  --button-primary-error-border_hover: var(--error-700); /* Component color for Buttons: button primary error border hover (hover state/variant). */
+  --button-secondary-error-fg: var(--error-700); /* Component color for Buttons: button secondary error fg. */
+  --button-secondary-error-fg_hover: var(--error-800); /* Component color for Buttons: button secondary error fg hover (hover state/variant). */
+  --button-secondary-error-bg: var(--base-white); /* Component color for Buttons: button secondary error bg. */
+  --button-secondary-error-bg_hover: var(--error-50); /* Component color for Buttons: button secondary error bg hover (hover state/variant). */
+  --button-secondary-error-border: var(--error-300); /* Component color for Buttons: button secondary error border. */
+  --button-secondary-error-border_hover: var(--error-300); /* Component color for Buttons: button secondary error border hover (hover state/variant). */
+  --button-tertiary-error-fg: var(--error-700); /* Component color for Buttons: button tertiary error fg. */
+  --button-tertiary-error-fg_hover: var(--error-800); /* Component color for Buttons: button tertiary error fg hover (hover state/variant). */
+  --button-tertiary-error-bg_hover: var(--error-50); /* Component color for Buttons: button tertiary error bg hover (hover state/variant). */
+  --close-button-fg: var(--gray-400); /* Close (X) icon in alerts and dialogs, matching Figma's close icon. 2.6:1 on bg-primary in light mode, below WCAG's 3:1 for icons; the button's 36px hit area and hover state carry it. */
+  --close-button-fg_hover: var(--gray-500); /* Hover state of the close (X) icon. */
+  --nav-item-button-icon-fg: var(--gray-500); /* Component color for Application navigation: nav item button icon fg. */
+  --nav-item-button-icon-fg_active: var(--gray-700); /* Component color for Application navigation: nav item button icon fg active (active state/variant). */
+  --nav-item-icon-fg: var(--gray-500); /* Component color for Application navigation: nav item icon fg. */
+  --nav-item-icon-fg_active: var(--gray-500); /* Component color for Application navigation: nav item icon fg active (active state/variant). */
+  --breadcrumb-fg: var(--gray-600); /* Component color for Breadcrumbs: breadcrumb fg. */
+  --breadcrumb-fg_hover: var(--gray-700); /* Component color for Breadcrumbs: breadcrumb fg hover (hover state/variant). */
+  --breadcrumb-bg_hover: var(--gray-50); /* Component color for Breadcrumbs: breadcrumb bg hover (hover state/variant). */
+  --breadcrumb-brand-fg_hover: var(--brand-primary-700); /* Component color for Breadcrumbs: breadcrumb brand fg hover (hover state/variant). */
+  --breadcrumb-brand-bg_hover: var(--brand-primary-50); /* Component color for Breadcrumbs: breadcrumb brand bg hover (hover state/variant). */
+  --breadcrumb-icon-fg: var(--gray-500); /* Component color for Breadcrumbs: breadcrumb icon fg. */
+  --breadcrumb-icon-fg_hover: var(--gray-700); /* Component color for Breadcrumbs: breadcrumb icon fg hover (hover state/variant). */
+  --breadcrumb-brand-icon-fg_hover: var(--brand-primary-700); /* Component color for Breadcrumbs: breadcrumb brand icon fg hover (hover state/variant). */
+  --avatar-bg: var(--gray-100); /* Component color for Avatars: avatar bg. */
+  --avatar-profile-photo-border: var(--base-white); /* Component color for Avatars: avatar profile photo border. */
+  --avatar-contrast-border: rgba(0, 0, 0, 0.08); /* Component color for Avatars: avatar contrast border. */
+  --avatar-focus-border: rgba(152, 162, 179, 0.14); /* Component color for Avatars: avatar focus border. */
+  --featured-icon-light-fg-brand: var(--brand-primary-600); /* Component color for Icons: featured icon light fg brand. */
+  --featured-icon-light-fg-gray: var(--gray-500); /* Component color for Icons: featured icon light fg gray. */
+  --featured-icon-light-fg-error: var(--error-600); /* Component color for Icons: featured icon light fg error. */
+  --featured-icon-light-fg-warning: var(--warning-600); /* Component color for Icons: featured icon light fg warning. */
+  --featured-icon-light-fg-success: var(--success-600); /* Component color for Icons: featured icon light fg success. */
+  --featured-icon-dark-fg-brand: var(--base-white); /* Component color for Icons: featured icon dark fg brand. */
+  --featured-icon-dark-fg-gray: var(--base-white); /* Component color for Icons: featured icon dark fg gray. */
+  --featured-icon-dark-fg-error: var(--base-white); /* Component color for Icons: featured icon dark fg error. */
+  --featured-icon-dark-fg-warning: var(--base-white); /* Component color for Icons: featured icon dark fg warning. */
+  --featured-icon-dark-fg-success: var(--base-white); /* Component color for Icons: featured icon dark fg success. */
+  --featured-icon-modern-border: var(--gray-200); /* Component color for Icons: featured icon modern border. */
+  --icon-fg-brand: var(--brand-primary-600); /* Component color for Icons: icon fg brand. */
+  --icon-fg-brand_on-brand: var(--brand-primary-200); /* Component color for Icons: icon fg brand on brand (on brand state/variant). Use on bg-brand-solid and bg-brand-section. */
+  --social-icon-fg-x: #242e36; /* Component color for Icons: social icon fg x. */
+  --social-icon-fg-instagram: #000100; /* Component color for Icons: social icon fg instagram. */
+  --social-icon-fg-apple: var(--base-black); /* Component color for Icons: social icon fg apple. */
+  --social-icon-fg-github: var(--base-black); /* Component color for Icons: social icon fg github. */
+  --social-icon-fg-angellist: var(--base-black); /* Component color for Icons: social icon fg angellist. */
+  --social-icon-fg-tumblr: #001935; /* Component color for Icons: social icon fg tumblr. */
+  --header-abstract-50-bg: var(--brand-primary-50); /* Component color for Header sections: header abstract 50 bg. */
+  --header-abstract-100-bg: var(--brand-primary-100); /* Component color for Header sections: header abstract 100 bg. */
+  --header-abstract-200-bg: var(--brand-primary-200); /* Component color for Header sections: header abstract 200 bg. */
+  --header-abstract-300-bg: var(--brand-primary-300); /* Component color for Header sections: header abstract 300 bg. */
+  --footer-button-fg: var(--brand-primary-200); /* Component color for Footers: footer button fg. */
+  --footer-button-fg_hover: var(--base-white); /* Component color for Footers: footer button fg hover (hover state/variant). */
+  --footer-badge-fg: var(--success-700); /* Component color for Footers: footer badge fg. */
+  --footer-badge-bg: var(--success-50); /* Component color for Footers: footer badge bg. */
+  --footer-badge-border: var(--success-200); /* Component color for Footers: footer badge border. */
+  --slider-handle-bg: var(--base-white); /* Component color for Sliders: slider handle bg. */
+  --slider-handle-border: var(--border-brand-solid); /* Component color for Sliders: slider handle border. */
+  --toggle-button-fg_disabled: var(--gray-50); /* Component color for Toggles: toggle button fg disabled (disabled state/variant). */
+  --tooltip-supporting-text: var(--gray-300); /* Component color for Tooltips: tooltip supporting text. */
+  --wysiwyg-editor-icon-fg: var(--gray-400); /* Component color for WYSIWYG editor: wysiwyg editor icon fg. */
+  --wysiwyg-editor-icon-fg_active: var(--gray-500); /* Component color for WYSIWYG editor: wysiwyg editor icon fg active (active state/variant). */
+  --base-white: #ffffff; /* Base primitive (white). Reach it through a semantic token rather than using it directly. */
+  --base-black: #000000; /* Base primitive (black). Reach it through a semantic token rather than using it directly. */
+  --base-transparent: rgba(255, 255, 255, 0); /* Base primitive (transparent). Reach it through a semantic token rather than using it directly. */
+  --gray-25: #fcfcfd; /* Primitive from the Gray (light mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-50: #f9fafb; /* Primitive from the Gray (light mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-100: #f2f4f7; /* Primitive from the Gray (light mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-200: #eaecf0; /* Primitive from the Gray (light mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-300: #d0d5dd; /* Primitive from the Gray (light mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-400: #98a2b3; /* Primitive from the Gray (light mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-500: #667085; /* Primitive from the Gray (light mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-600: #475467; /* Primitive from the Gray (light mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-700: #344054; /* Primitive from the Gray (light mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-800: #182230; /* Primitive from the Gray (light mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-900: #101828; /* Primitive from the Gray (light mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-950: #0c111d; /* Primitive from the Gray (light mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-dark-25: #fafafa; /* Primitive from the Gray (dark mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-dark-50: #f5f5f6; /* Primitive from the Gray (dark mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-dark-100: #f0f1f1; /* Primitive from the Gray (dark mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-dark-200: #ececed; /* Primitive from the Gray (dark mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-dark-300: #cecfd2; /* Primitive from the Gray (dark mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-dark-400: #94969c; /* Primitive from the Gray (dark mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-dark-500: #85888e; /* Primitive from the Gray (dark mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-dark-600: #61646c; /* Primitive from the Gray (dark mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-dark-700: #333741; /* Primitive from the Gray (dark mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-dark-800: #1f242f; /* Primitive from the Gray (dark mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-dark-900: #161b26; /* Primitive from the Gray (dark mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --gray-dark-950: #0c111d; /* Primitive from the Gray (dark mode) scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-primary-25: #fafaff; /* Primitive from the Brand Primary Purple scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-primary-50: #f4f3ff; /* Primitive from the Brand Primary Purple scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-primary-100: #ebe9fe; /* Primitive from the Brand Primary Purple scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-primary-200: #d9d6fe; /* Primitive from the Brand Primary Purple scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-primary-300: #bdb4fe; /* Primitive from the Brand Primary Purple scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-primary-400: #9b8afb; /* Primitive from the Brand Primary Purple scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-primary-500: #7a5af8; /* Primitive from the Brand Primary Purple scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-primary-600: #6938ef; /* Primitive from the Brand Primary Purple scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-primary-700: #5925dc; /* Primitive from the Brand Primary Purple scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-primary-800: #4a1fb8; /* Primitive from the Brand Primary Purple scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-primary-900: #3e1c96; /* Primitive from the Brand Primary Purple scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-primary-950: #27115f; /* Primitive from the Brand Primary Purple scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-secondary-25: #f9fff8; /* Primitive from the Brand Secondary Green scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-secondary-50: #f1feee; /* Primitive from the Brand Secondary Green scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-secondary-100: #e1fddc; /* Primitive from the Brand Secondary Green scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-secondary-200: #c8fdc0; /* Primitive from the Brand Secondary Green scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-secondary-300: #a9fb9a; /* Primitive from the Brand Secondary Green scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-secondary-400: #90f980; /* Primitive from the Brand Secondary Green scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-secondary-500: #7ff86c; /* Primitive from the Brand Secondary Green scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-secondary-600: #59d94a; /* Primitive from the Brand Secondary Green scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-secondary-700: #39b52c; /* Primitive from the Brand Secondary Green scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-secondary-800: #298c20; /* Primitive from the Brand Secondary Green scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-secondary-900: #226f1c; /* Primitive from the Brand Secondary Green scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --brand-secondary-950: #103d0c; /* Primitive from the Brand Secondary Green scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --error-25: #fffbfa; /* Primitive from the Error scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --error-50: #fef3f2; /* Primitive from the Error scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --error-100: #fee4e2; /* Primitive from the Error scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --error-200: #fecdca; /* Primitive from the Error scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --error-300: #fda29b; /* Primitive from the Error scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --error-400: #f97066; /* Primitive from the Error scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --error-500: #f04438; /* Primitive from the Error scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --error-600: #d92d20; /* Primitive from the Error scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --error-700: #b42318; /* Primitive from the Error scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --error-800: #912018; /* Primitive from the Error scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --error-900: #7a271a; /* Primitive from the Error scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --error-950: #55160c; /* Primitive from the Error scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --warning-25: #fffcf5; /* Primitive from the Warning scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --warning-50: #fffaeb; /* Primitive from the Warning scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --warning-100: #fef0c7; /* Primitive from the Warning scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --warning-200: #fedf89; /* Primitive from the Warning scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --warning-300: #fec84b; /* Primitive from the Warning scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --warning-400: #fdb022; /* Primitive from the Warning scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --warning-500: #f79009; /* Primitive from the Warning scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --warning-600: #dc6803; /* Primitive from the Warning scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --warning-700: #b54708; /* Primitive from the Warning scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --warning-800: #93370d; /* Primitive from the Warning scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --warning-900: #7a2e0e; /* Primitive from the Warning scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --warning-950: #4e1d09; /* Primitive from the Warning scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --success-25: #f6fef9; /* Primitive from the Success scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --success-50: #ecfdf3; /* Primitive from the Success scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --success-100: #dcfae6; /* Primitive from the Success scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --success-200: #abefc6; /* Primitive from the Success scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --success-300: #75e0a7; /* Primitive from the Success scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --success-400: #47cd89; /* Primitive from the Success scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --success-500: #17b26a; /* Primitive from the Success scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --success-600: #079455; /* Primitive from the Success scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --success-700: #067647; /* Primitive from the Success scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --success-800: #085d3a; /* Primitive from the Success scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --success-900: #074d31; /* Primitive from the Success scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --success-950: #053321; /* Primitive from the Success scale. Reach it through a semantic token (text-, fg-, bg-, border-, utility-) rather than using it directly. */
+  --ring-brand: 0px 0px 0px 4px rgba(158, 119, 237, 0.24); /* Focus ring for buttons, inputs and other controls. */
+  --ring-brand-shadow-xs: 0px 0px 0px 4px rgba(158, 119, 237, 0.24), 0px 1px 2px 0px rgba(16, 24, 40, 0.05); /* Focus ring for buttons, inputs and other controls, combined with shadow-xs for controls that also carry a shadow. */
+  --ring-brand-shadow-sm: 0px 0px 0px 4px rgba(158, 119, 237, 0.24), 0px 1px 2px 0px rgba(16, 24, 40, 0.06), 0px 1px 3px 0px rgba(16, 24, 40, 0.1); /* Focus ring for buttons, inputs and other controls, combined with shadow-sm for controls that also carry a shadow. */
+  --ring-gray: 0px 0px 0px 4px rgba(152, 162, 179, 0.14); /* Neutral focus ring for buttons and inputs on gray surfaces. */
+  --ring-gray-shadow-xs: 0px 0px 0px 4px rgba(152, 162, 179, 0.14), 0px 1px 2px 0px rgba(16, 24, 40, 0.05); /* Neutral focus ring for buttons and inputs on gray surfaces, combined with shadow-xs for controls that also carry a shadow. */
+  --ring-gray-shadow-sm: 0px 0px 0px 4px rgba(152, 162, 179, 0.14), 0px 1px 2px 0px rgba(16, 24, 40, 0.06), 0px 1px 3px 0px rgba(16, 24, 40, 0.1); /* Neutral focus ring for buttons and inputs on gray surfaces, combined with shadow-sm for controls that also carry a shadow. */
+  --ring-gray-secondary: 0px 0px 0px 4px rgba(152, 162, 179, 0.2); /* Stronger neutral focus ring. */
+  --ring-error: 0px 0px 0px 4px rgba(240, 68, 56, 0.24); /* Focus ring for destructive actions and inputs in an error state. */
+  --ring-error-shadow-xs: 0px 0px 0px 4px rgba(240, 68, 56, 0.24), 0px 1px 2px 0px rgba(16, 24, 40, 0.05); /* Focus ring for destructive actions and inputs in an error state, combined with shadow-xs for controls that also carry a shadow. */
+  --shadow-xs: 0px 0px 2px 0px rgba(16, 24, 40, 0.05); /* Buttons, inputs and other resting controls. */
+  --shadow-sm: 0px 0px 2px 0px rgba(16, 24, 40, 0.06), 0px 0px 3px 0px rgba(16, 24, 40, 0.1); /* Cards and small raised surfaces. */
+  --shadow-md: 0px 0px 4px -2px rgba(16, 24, 40, 0.06), 0px 0px 8px -2px rgba(16, 24, 40, 0.1); /* Dropdowns and popovers. */
+  --shadow-lg: 0px 0px 6px -2px rgba(16, 24, 40, 0.03), 0px 0px 16px -4px rgba(16, 24, 40, 0.08); /* Raised cards and menus. */
+  --shadow-xl: 0px 0px 8px -4px rgba(16, 24, 40, 0.03), 0px 0px 24px -4px rgba(16, 24, 40, 0.08); /* Modals and slide-out panels. */
+  --shadow-2xl: 0px 0px 48px -12px rgba(16, 24, 40, 0.18); /* Large modals and floating panels. */
+  --shadow-3xl: 0px 0px 64px -12px rgba(16, 24, 40, 0.14); /* Highest elevation, such as full-screen overlays. */
+  --shadow-main-centre-md: 0px 75px 150px 0px rgba(52, 64, 84, 0.14); /* Portfolio mockup layouts only, for device and screenshot mockups. */
+  --shadow-main-centre-lg: 0px 100px 200px 0px rgba(52, 64, 84, 0.18); /* Portfolio mockup layouts only, for device and screenshot mockups. */
+  --shadow-overlay-right-lg: -40px 40px 72px 0px rgba(52, 64, 84, 0.12); /* Portfolio mockup layouts only, for device and screenshot mockups. */
+  --shadow-overlay-left-lg: 100px 100px 150px 0px rgba(52, 64, 84, 0.12); /* Portfolio mockup layouts only, for device and screenshot mockups. */
+  --shadow-grid-md: 32px 32px 64px 0px rgba(52, 64, 84, 0.08); /* Portfolio mockup layouts only, for device and screenshot mockups. */
+}
+[data-theme="dark"] {
+  --text-primary: var(--gray-dark-50);
+  --text-primary_on-brand: var(--gray-dark-50);
+  --text-secondary: var(--gray-dark-300);
+  --text-secondary_hover: var(--gray-dark-200);
+  --text-secondary_on-brand: var(--gray-dark-100);
+  --text-tertiary: var(--gray-dark-400);
+  --text-tertiary_hover: var(--gray-dark-300);
+  --text-tertiary_on-brand: var(--gray-dark-200);
+  --text-quaternary: var(--gray-dark-400);
+  --text-quaternary_on-brand: var(--gray-dark-200);
+  --text-white: var(--base-white);
+  --text-disabled: var(--gray-dark-500);
+  --text-placeholder: var(--gray-dark-400);
+  --text-placeholder_subtle: var(--text-placeholder);
+  --text-brand-primary: var(--gray-dark-50);
+  --text-brand-secondary: var(--gray-dark-300);
+  --text-brand-tertiary: var(--gray-dark-400);
+  --text-brand-tertiary_alt: var(--gray-dark-50);
+  --text-error-primary: var(--error-400);
+  --text-warning-primary: var(--warning-400);
+  --text-success-primary: var(--success-400);
+  --border-primary: var(--gray-dark-700);
+  --border-secondary: var(--gray-dark-800);
+  --border-tertiary: var(--gray-dark-800);
+  --border-disabled: var(--gray-dark-700);
+  --border-disabled_subtle: var(--gray-dark-800);
+  --border-brand: var(--brand-primary-400);
+  --border-brand-solid: var(--brand-primary-500);
+  --border-brand-solid_alt: var(--gray-dark-700);
+  --border-error: var(--error-400);
+  --border-error-solid: var(--error-500);
+  --fg-primary: var(--base-white);
+  --fg-secondary: var(--gray-dark-300);
+  --fg-secondary_hover: var(--gray-dark-200);
+  --fg-tertiary: var(--gray-dark-400);
+  --fg-tertiary_hover: var(--gray-dark-300);
+  --fg-quaternary: var(--gray-dark-400);
+  --fg-quaternary_hover: var(--gray-dark-300);
+  --fg-quinary: var(--gray-dark-500);
+  --fg-quinary_hover: var(--gray-dark-400);
+  --fg-senary: var(--gray-dark-600);
+  --fg-white: var(--base-white);
+  --fg-disabled: var(--gray-dark-500);
+  --fg-disabled_subtle: var(--gray-dark-600);
+  --fg-brand-primary: var(--brand-primary-400);
+  --fg-brand-primary_alt: var(--brand-primary-400);
+  --fg-brand-secondary: var(--brand-primary-400);
+  --fg-error-primary: var(--error-500);
+  --fg-error-secondary: var(--error-400);
+  --fg-warning-primary: var(--warning-500);
+  --fg-warning-secondary: var(--warning-400);
+  --fg-success-primary: var(--success-500);
+  --fg-success-secondary: var(--success-400);
+  --bg-primary: var(--gray-dark-950);
+  --bg-primary_alt: var(--bg-secondary);
+  --bg-primary_hover: var(--gray-dark-800);
+  --bg-primary-solid: var(--bg-secondary);
+  --bg-secondary: var(--gray-dark-900);
+  --bg-secondary_alt: var(--bg-primary);
+  --bg-secondary_hover: var(--gray-dark-800);
+  --bg-secondary_subtle: var(--gray-dark-900);
+  --bg-secondary-solid: var(--gray-dark-600);
+  --bg-tertiary: var(--gray-dark-800);
+  --bg-quaternary: var(--gray-dark-700);
+  --bg-active: var(--gray-dark-800);
+  --bg-disabled: var(--gray-dark-800);
+  --bg-disabled_subtle: var(--gray-dark-900);
+  --bg-overlay: var(--gray-dark-800);
+  --bg-brand-primary: var(--brand-primary-500);
+  --bg-brand-primary_alt: var(--bg-secondary);
+  --bg-brand-secondary: var(--brand-primary-600);
+  --bg-brand-solid: var(--brand-primary-600);
+  --bg-brand-solid_hover: var(--brand-primary-500);
+  --bg-brand-section: var(--bg-secondary);
+  --bg-brand-section_subtle: var(--bg-primary);
+  --bg-error-primary: var(--error-500);
+  --bg-error-secondary: var(--error-600);
+  --bg-error-solid: var(--error-600);
+  --bg-warning-primary: var(--warning-500);
+  --bg-warning-secondary: var(--warning-600);
+  --bg-warning-solid: var(--warning-700);
+  --bg-success-primary: var(--success-500);
+  --bg-success-secondary: var(--success-600);
+  --bg-success-solid: var(--success-700);
+  --type-card-background: var(--utility-gray-200);
+  --alpha-white-10: rgba(12, 17, 29, 0.1);
+  --alpha-white-20: rgba(12, 17, 29, 0.2);
+  --alpha-white-30: rgba(12, 17, 29, 0.3);
+  --alpha-white-40: rgba(12, 17, 29, 0.4);
+  --alpha-white-50: rgba(12, 17, 29, 0.5);
+  --alpha-white-60: rgba(12, 17, 29, 0.6);
+  --alpha-white-70: rgba(12, 17, 29, 0.7);
+  --alpha-white-80: rgba(12, 17, 29, 0.8);
+  --alpha-white-90: rgba(12, 17, 29, 0.9);
+  --alpha-white-100: var(--gray-dark-950);
+  --alpha-black-10: rgba(255, 255, 255, 0.1);
+  --alpha-black-20: rgba(255, 255, 255, 0.2);
+  --alpha-black-30: rgba(255, 255, 255, 0.3);
+  --alpha-black-40: rgba(255, 255, 255, 0.4);
+  --alpha-black-50: rgba(255, 255, 255, 0.5);
+  --alpha-black-60: rgba(255, 255, 255, 0.6);
+  --alpha-black-70: rgba(255, 255, 255, 0.7);
+  --alpha-black-80: rgba(255, 255, 255, 0.8);
+  --alpha-black-90: rgba(255, 255, 255, 0.9);
+  --alpha-black-100: #ffffff;
+  --utility-gray-50: var(--gray-dark-900);
+  --utility-gray-100: var(--gray-dark-800);
+  --utility-gray-200: var(--gray-dark-700);
+  --utility-gray-300: var(--gray-dark-700);
+  --utility-gray-400: var(--gray-dark-600);
+  --utility-gray-500: var(--gray-dark-500);
+  --utility-gray-600: var(--gray-dark-400);
+  --utility-gray-700: var(--gray-dark-300);
+  --utility-gray-800: var(--gray-dark-200);
+  --utility-gray-900: var(--gray-dark-100);
+  --utility-brand-primary-purple-50: var(--brand-primary-950);
+  --utility-brand-primary-purple-100: var(--brand-primary-900);
+  --utility-brand-primary-purple-200: var(--brand-primary-800);
+  --utility-brand-primary-purple-300: var(--brand-primary-700);
+  --utility-brand-primary-purple-400: var(--brand-primary-600);
+  --utility-brand-primary-purple-500: var(--brand-primary-500);
+  --utility-brand-primary-purple-600: var(--brand-primary-400);
+  --utility-brand-primary-purple-700: var(--brand-primary-300);
+  --utility-brand-primary-purple-800: var(--brand-primary-200);
+  --utility-brand-primary-purple-900: var(--brand-primary-100);
+  --utility-brand-secondary-green-50: var(--brand-secondary-950);
+  --utility-brand-secondary-green-100: var(--brand-secondary-900);
+  --utility-brand-secondary-green-200: var(--brand-secondary-800);
+  --utility-brand-secondary-green-300: var(--brand-secondary-700);
+  --utility-brand-secondary-green-400: var(--brand-secondary-600);
+  --utility-brand-secondary-green-500: var(--brand-secondary-500);
+  --utility-brand-secondary-green-600: var(--brand-secondary-400);
+  --utility-brand-secondary-green-700: var(--brand-secondary-300);
+  --utility-brand-secondary-green-800: var(--brand-secondary-200);
+  --utility-brand-secondary-green-900: var(--brand-secondary-100);
+  --utility-brand-primary-purple-50_alt: var(--utility-gray-50);
+  --utility-brand-primary-purple-100_alt: var(--utility-gray-100);
+  --utility-brand-primary-purple-200_alt: var(--utility-gray-200);
+  --utility-brand-primary-purple-300_alt: var(--utility-gray-300);
+  --utility-brand-primary-purple-400_alt: var(--utility-gray-400);
+  --utility-brand-primary-purple-500_alt: var(--utility-gray-500);
+  --utility-brand-primary-purple-600_alt: var(--utility-gray-600);
+  --utility-brand-primary-purple-700_alt: var(--utility-gray-700);
+  --utility-brand-primary-purple-800_alt: var(--utility-gray-800);
+  --utility-brand-primary-purple-900_alt: var(--utility-gray-900);
+  --utility-brand-secondary-green-50_alt: var(--utility-gray-50);
+  --utility-brand-secondary-green-100_alt: var(--utility-gray-100);
+  --utility-brand-secondary-green-200_alt: var(--utility-gray-200);
+  --utility-brand-secondary-green-300_alt: var(--utility-gray-300);
+  --utility-brand-secondary-green-400_alt: var(--utility-gray-400);
+  --utility-brand-secondary-green-500_alt: var(--utility-gray-500);
+  --utility-brand-secondary-green-600_alt: var(--utility-gray-600);
+  --utility-brand-secondary-green-700_alt: var(--utility-gray-700);
+  --utility-brand-secondary-green-800_alt: var(--utility-gray-800);
+  --utility-brand-secondary-green-900_alt: var(--utility-gray-900);
+  --utility-error-50: var(--error-950);
+  --utility-error-100: var(--error-900);
+  --utility-error-200: var(--error-800);
+  --utility-error-300: var(--error-700);
+  --utility-error-400: var(--error-600);
+  --utility-error-500: var(--error-500);
+  --utility-error-600: var(--error-400);
+  --utility-error-700: var(--error-300);
+  --utility-warning-50: var(--warning-950);
+  --utility-warning-100: var(--warning-900);
+  --utility-warning-200: var(--warning-800);
+  --utility-warning-300: var(--warning-700);
+  --utility-warning-400: var(--warning-600);
+  --utility-warning-500: var(--warning-500);
+  --utility-warning-600: var(--warning-400);
+  --utility-warning-700: var(--warning-300);
+  --utility-success-50: var(--success-950);
+  --utility-success-100: var(--success-900);
+  --utility-success-200: var(--success-800);
+  --utility-success-300: var(--success-700);
+  --utility-success-400: var(--success-600);
+  --utility-success-500: var(--success-500);
+  --utility-success-600: var(--success-400);
+  --utility-success-700: var(--success-300);
+  --brand-logo-text: var(--base-white);
+  --brand-logo-arrow: #7600ff;
+  --button-primary-fg: var(--base-white);
+  --button-primary-fg_hover: var(--base-white);
+  --button-primary-bg: var(--brand-primary-600);
+  --button-primary-bg_hover: var(--brand-primary-700);
+  --button-primary-border: var(--brand-primary-600);
+  --button-primary-border_hover: var(--brand-primary-700);
+  --button-secondary-fg: var(--gray-dark-300);
+  --button-secondary-fg_hover: var(--gray-dark-100);
+  --button-secondary-bg: var(--gray-dark-900);
+  --button-secondary-bg_hover: var(--gray-dark-800);
+  --button-secondary-border: var(--gray-dark-700);
+  --button-secondary-border_hover: var(--gray-dark-700);
+  --button-secondary-color-fg: var(--brand-primary-300);
+  --button-secondary-color-fg_hover: var(--brand-primary-200);
+  --button-secondary-color-bg: var(--gray-dark-900);
+  --button-secondary-color-bg_hover: var(--gray-dark-800);
+  --button-secondary-color-border: var(--gray-dark-700);
+  --button-secondary-color-border_hover: var(--gray-dark-700);
+  --button-tertiary-fg: var(--gray-dark-400);
+  --button-tertiary-fg_hover: var(--gray-dark-200);
+  --button-tertiary-bg_hover: var(--gray-dark-800);
+  --button-tertiary-color-fg: var(--brand-primary-500);
+  --button-tertiary-color-fg_hover: var(--brand-primary-400);
+  --button-tertiary-color-bg_hover: var(--gray-dark-800);
+  --button-primary-error-fg: var(--base-white);
+  --button-primary-error-fg_hover: var(--base-white);
+  --button-primary-error-bg: var(--error-600);
+  --button-primary-error-bg_hover: var(--error-700);
+  --button-primary-error-border: var(--error-600);
+  --button-primary-error-border_hover: var(--error-700);
+  --button-secondary-error-fg: var(--error-200);
+  --button-secondary-error-fg_hover: var(--error-100);
+  --button-secondary-error-bg: var(--error-950);
+  --button-secondary-error-bg_hover: var(--error-900);
+  --button-secondary-error-border: var(--error-800);
+  --button-secondary-error-border_hover: var(--error-700);
+  --button-tertiary-error-fg: var(--error-300);
+  --button-tertiary-error-fg_hover: var(--error-200);
+  --button-tertiary-error-bg_hover: var(--error-900);
+  --close-button-fg: var(--gray-dark-500);
+  --close-button-fg_hover: var(--gray-dark-400);
+  --nav-item-button-icon-fg: var(--gray-dark-400);
+  --nav-item-button-icon-fg_active: var(--gray-dark-200);
+  --nav-item-icon-fg: var(--gray-dark-400);
+  --nav-item-icon-fg_active: var(--gray-dark-200);
+  --breadcrumb-fg: var(--gray-dark-300);
+  --breadcrumb-fg_hover: var(--base-white);
+  --breadcrumb-bg_hover: var(--gray-dark-800);
+  --breadcrumb-brand-fg_hover: var(--base-white);
+  --breadcrumb-brand-bg_hover: var(--gray-dark-800);
+  --breadcrumb-icon-fg: var(--gray-dark-400);
+  --breadcrumb-icon-fg_hover: var(--base-white);
+  --breadcrumb-brand-icon-fg_hover: var(--base-white);
+  --avatar-bg: var(--gray-dark-800);
+  --avatar-profile-photo-border: var(--gray-dark-950);
+  --avatar-contrast-border: rgba(255, 255, 255, 0.12);
+  --avatar-focus-border: rgba(152, 162, 179, 0.14);
+  --featured-icon-light-fg-brand: var(--brand-primary-200);
+  --featured-icon-light-fg-gray: var(--gray-dark-200);
+  --featured-icon-light-fg-error: var(--error-200);
+  --featured-icon-light-fg-warning: var(--warning-200);
+  --featured-icon-light-fg-success: var(--success-200);
+  --featured-icon-dark-fg-brand: var(--brand-primary-200);
+  --featured-icon-dark-fg-gray: var(--gray-dark-200);
+  --featured-icon-dark-fg-error: var(--error-200);
+  --featured-icon-dark-fg-warning: var(--warning-200);
+  --featured-icon-dark-fg-success: var(--success-200);
+  --featured-icon-modern-border: var(--gray-dark-700);
+  --icon-fg-brand: var(--gray-dark-400);
+  --icon-fg-brand_on-brand: var(--gray-dark-400);
+  --social-icon-fg-x: var(--base-white);
+  --social-icon-fg-instagram: var(--base-white);
+  --social-icon-fg-apple: var(--base-white);
+  --social-icon-fg-github: var(--base-white);
+  --social-icon-fg-angellist: var(--base-white);
+  --social-icon-fg-tumblr: var(--base-white);
+  --header-abstract-50-bg: var(--gray-dark-900);
+  --header-abstract-100-bg: var(--gray-dark-800);
+  --header-abstract-200-bg: var(--gray-dark-700);
+  --header-abstract-300-bg: var(--gray-dark-600);
+  --footer-button-fg: var(--gray-dark-300);
+  --footer-button-fg_hover: var(--gray-dark-100);
+  --footer-badge-fg: var(--base-white);
+  --footer-badge-bg: rgba(255, 255, 255, 0.1);
+  --footer-badge-border: rgba(255, 255, 255, 0.3);
+  --slider-handle-bg: var(--fg-brand-primary);
+  --slider-handle-border: var(--bg-primary);
+  --toggle-button-fg_disabled: var(--gray-dark-600);
+  --tooltip-supporting-text: var(--gray-dark-300);
+  --wysiwyg-editor-icon-fg: var(--gray-dark-400);
+  --wysiwyg-editor-icon-fg_active: var(--base-white);
+}
+:root {
+  --spacing-none: 0px; /* No gap. */
+  --spacing-xxs: 2px; /* Hairline gaps between tightly coupled elements. */
+  --spacing-xs: 4px; /* Icon to label gaps in small controls. */
+  --spacing-sm: 6px; /* Inner gaps in compact controls and badges. */
+  --spacing-md: 8px; /* Default gap between inline elements and control padding. */
+  --spacing-lg: 12px; /* Control horizontal padding and list item gaps. */
+  --spacing-xl: 16px; /* Card and input padding, gaps between form fields. */
+  --spacing-2xl: 20px; /* Mobile container padding and medium stacks. */
+  --spacing-3xl: 24px; /* Card padding on desktop and section inner gaps. */
+  --spacing-4xl: 32px; /* Gaps between content groups; desktop container padding. */
+  --spacing-5xl: 40px; /* Gaps between page blocks. */
+  --spacing-6xl: 48px; /* Section padding on mobile. */
+  --spacing-7xl: 64px; /* Section padding on desktop. */
+  --spacing-8xl: 80px; /* Large section separation. */
+  --spacing-9xl: 96px; /* Hero and marketing section padding. */
+  --spacing-10xl: 128px; /* Extra large marketing spacing. */
+  --spacing-11xl: 160px; /* Largest marketing spacing. */
+  --radius-none: 0px; /* Square corners: tables, full-bleed media. */
+  --radius-xxs: 2px; /* Tiny marks: checkbox ticks, small tags. */
+  --radius-xs: 4px; /* Checkboxes, small badges. */
+  --radius-sm: 6px; /* Small buttons and badges. */
+  --radius-md: 8px; /* Buttons, inputs, selects. */
+  --radius-lg: 10px; /* Large buttons, dropdown menus. */
+  --radius-xl: 12px; /* Cards, featured icons, modals on mobile. */
+  --radius-2xl: 16px; /* Large cards and modals. */
+  --radius-3xl: 20px; /* Hero media and large containers. */
+  --radius-4xl: 24px; /* Largest containers and illustrations. */
+  --radius-full: 9999px; /* Pills, avatars, toggles, dot indicators. */
+  --width-xxs: 320px; /* Fixed width step for modals, panels and content columns (320px). */
+  --width-xs: 384px; /* Fixed width step for modals, panels and content columns (384px). */
+  --width-sm: 480px; /* Fixed width step for modals, panels and content columns (480px). */
+  --width-md: 560px; /* Fixed width step for modals, panels and content columns (560px). */
+  --width-lg: 640px; /* Fixed width step for modals, panels and content columns (640px). */
+  --width-xl: 768px; /* Fixed width step for modals, panels and content columns (768px). */
+  --width-2xl: 1024px; /* Fixed width step for modals, panels and content columns (1024px). */
+  --width-3xl: 1280px; /* Fixed width step for modals, panels and content columns (1280px). */
+  --width-4xl: 1440px; /* Fixed width step for modals, panels and content columns (1440px). */
+  --width-5xl: 1600px; /* Fixed width step for modals, panels and content columns (1600px). */
+  --width-6xl: 1920px; /* Fixed width step for modals, panels and content columns (1920px). */
+  --paragraph-max-width: 720px; /* Maximum width for running paragraph text. */
+  --container-padding-mobile: 20px; /* Horizontal page padding on mobile. */
+  --container-padding-desktop: 32px; /* Horizontal page padding on desktop. */
+  --container-max-width-desktop: 1280px; /* Maximum page content width on desktop. */
+  --grid-desktop-columns: 12; /* Column count of the desktop layout grid. */
+  --grid-desktop-gutter: 32px; /* Gutter between columns on desktop. */
+  --grid-desktop-margin: 112px; /* Outer margin of the desktop grid. */
+  --grid-tablet-columns: 6; /* Column count of the tablet layout grid. */
+  --grid-tablet-gutter: 32px; /* Gutter between columns on tablet. */
+  --grid-tablet-margin: 32px; /* Outer margin of the tablet grid. */
+  --grid-mobile-columns: 4; /* Column count of the mobile layout grid. */
+  --grid-mobile-gutter: 16px; /* Gutter between columns on mobile. */
+  --grid-mobile-margin: 16px; /* Outer margin of the mobile grid. */
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-display-2xl-regular: 400 72px/90px var(--font-sans); /* Display 2xl, regular. Hero headlines on marketing pages. */
+  --text-display-2xl-medium: 500 72px/90px var(--font-sans); /* Display 2xl, medium. Hero headlines on marketing pages. */
+  --text-display-2xl-semibold: 600 72px/90px var(--font-sans); /* Display 2xl, semibold. Hero headlines on marketing pages. */
+  --text-display-2xl-bold: 700 72px/90px var(--font-sans); /* Display 2xl, bold. Hero headlines on marketing pages. */
+  --text-display-xl-regular: 400 60px/72px var(--font-sans); /* Display xl, regular. Hero headlines on marketing pages. */
+  --text-display-xl-medium: 500 60px/72px var(--font-sans); /* Display xl, medium. Hero headlines on marketing pages. */
+  --text-display-xl-semibold: 600 60px/72px var(--font-sans); /* Display xl, semibold. Hero headlines on marketing pages. */
+  --text-display-xl-bold: 700 60px/72px var(--font-sans); /* Display xl, bold. Hero headlines on marketing pages. */
+  --text-display-lg-regular: 400 48px/60px var(--font-sans); /* Display lg, regular. Large page headlines. */
+  --text-display-lg-medium: 500 48px/60px var(--font-sans); /* Display lg, medium. Large page headlines. */
+  --text-display-lg-semibold: 600 48px/60px var(--font-sans); /* Display lg, semibold. Large page headlines. */
+  --text-display-lg-bold: 700 48px/60px var(--font-sans); /* Display lg, bold. Large page headlines. */
+  --text-display-md-regular: 400 36px/44px var(--font-sans); /* Display md, regular. Page headlines. */
+  --text-display-md-medium: 500 36px/44px var(--font-sans); /* Display md, medium. Page headlines. */
+  --text-display-md-semibold: 600 36px/44px var(--font-sans); /* Display md, semibold. Page headlines. */
+  --text-display-md-bold: 700 36px/44px var(--font-sans); /* Display md, bold. Page headlines. */
+  --text-display-sm-regular: 400 30px/38px var(--font-sans); /* Display sm, regular. Page titles and large section headings. */
+  --text-display-sm-medium: 500 30px/38px var(--font-sans); /* Display sm, medium. Page titles and large section headings. */
+  --text-display-sm-semibold: 600 30px/38px var(--font-sans); /* Display sm, semibold. Page titles and large section headings. */
+  --text-display-sm-bold: 700 30px/38px var(--font-sans); /* Display sm, bold. Page titles and large section headings. */
+  --text-display-sm-medium-italic: italic 500 30px/44px var(--font-sans); /* Display sm, medium italic. Page titles and large section headings. Italic: for quotes and emphasis. */
+  --text-display-xs-regular: 400 24px/32px var(--font-sans); /* Display xs, regular. Section and modal headings. */
+  --text-display-xs-medium: 500 24px/32px var(--font-sans); /* Display xs, medium. Section and modal headings. */
+  --text-display-xs-semibold: 600 24px/32px var(--font-sans); /* Display xs, semibold. Section and modal headings. */
+  --text-display-xs-bold: 700 24px/32px var(--font-sans); /* Display xs, bold. Section and modal headings. */
+  --text-display-xs-medium-italic: italic 500 24px/36px var(--font-sans); /* Display xs, medium italic. Section and modal headings. Italic: for quotes and emphasis. */
+  --text-text-xl-regular: 400 20px/30px var(--font-sans); /* Text xl, regular. Lead paragraphs and large sub-headings. */
+  --text-text-xl-medium: 500 20px/30px var(--font-sans); /* Text xl, medium. Lead paragraphs and large sub-headings. */
+  --text-text-xl-semibold: 600 20px/30px var(--font-sans); /* Text xl, semibold. Lead paragraphs and large sub-headings. */
+  --text-text-xl-bold: 700 20px/30px var(--font-sans); /* Text xl, bold. Lead paragraphs and large sub-headings. */
+  --text-text-xl-regular-italic: italic 400 20px/30px var(--font-sans); /* Text xl, regular italic. Lead paragraphs and large sub-headings. Italic: for quotes and emphasis. */
+  --text-text-xl-medium-italic: italic 500 20px/30px var(--font-sans); /* Text xl, medium italic. Lead paragraphs and large sub-headings. Italic: for quotes and emphasis. */
+  --text-text-xl-semibold-italic: italic 600 20px/30px var(--font-sans); /* Text xl, semibold italic. Lead paragraphs and large sub-headings. Italic: for quotes and emphasis. */
+  --text-text-xl-bold-italic: italic 700 20px/30px var(--font-sans); /* Text xl, bold italic. Lead paragraphs and large sub-headings. Italic: for quotes and emphasis. */
+  --text-text-xl-regular-underlined: 400 20px/30px var(--font-sans); /* Text xl, regular underlined. Lead paragraphs and large sub-headings. Underlined: for inline text links. */
+  --text-text-lg-regular: 400 18px/28px var(--font-sans); /* Text lg, regular. Sub-headings and intro copy. */
+  --text-text-lg-medium: 500 18px/28px var(--font-sans); /* Text lg, medium. Sub-headings and intro copy. */
+  --text-text-lg-semibold: 600 18px/28px var(--font-sans); /* Text lg, semibold. Sub-headings and intro copy. */
+  --text-text-lg-bold: 700 18px/28px var(--font-sans); /* Text lg, bold. Sub-headings and intro copy. */
+  --text-text-lg-regular-italic: italic 400 18px/28px var(--font-sans); /* Text lg, regular italic. Sub-headings and intro copy. Italic: for quotes and emphasis. */
+  --text-text-lg-medium-italic: italic 500 18px/28px var(--font-sans); /* Text lg, medium italic. Sub-headings and intro copy. Italic: for quotes and emphasis. */
+  --text-text-lg-semibold-italic: italic 600 18px/28px var(--font-sans); /* Text lg, semibold italic. Sub-headings and intro copy. Italic: for quotes and emphasis. */
+  --text-text-lg-bold-italic: italic 700 18px/28px var(--font-sans); /* Text lg, bold italic. Sub-headings and intro copy. Italic: for quotes and emphasis. */
+  --text-text-lg-regular-underlined: 400 18px/28px var(--font-sans); /* Text lg, regular underlined. Sub-headings and intro copy. Underlined: for inline text links. */
+  --text-text-lg-medium-underlined: 500 18px/28px var(--font-sans); /* Text lg, medium underlined. Sub-headings and intro copy. Underlined: for inline text links. */
+  --text-text-lg-semibold-underlined: 700 18px/28px var(--font-sans); /* Text lg, semibold underlined. Sub-headings and intro copy. Underlined: for inline text links. Set at weight 700 in Figma, heavier than its Semibold name. */
+  --text-text-md-regular: 400 16px/24px var(--font-sans); /* Text md, regular. Default body copy and input text. */
+  --text-text-md-medium: 500 16px/24px var(--font-sans); /* Text md, medium. Default body copy and input text. */
+  --text-text-md-semibold: 600 16px/24px var(--font-sans); /* Text md, semibold. Default body copy and input text. */
+  --text-text-md-bold: 700 16px/24px var(--font-sans); /* Text md, bold. Default body copy and input text. */
+  --text-text-md-regular-italic: italic 400 16px/24px var(--font-sans); /* Text md, regular italic. Default body copy and input text. Italic: for quotes and emphasis. */
+  --text-text-md-medium-italic: italic 500 16px/24px var(--font-sans); /* Text md, medium italic. Default body copy and input text. Italic: for quotes and emphasis. */
+  --text-text-md-semibold-italic: italic 600 16px/24px var(--font-sans); /* Text md, semibold italic. Default body copy and input text. Italic: for quotes and emphasis. */
+  --text-text-md-bold-italic: italic 700 16px/24px var(--font-sans); /* Text md, bold italic. Default body copy and input text. Italic: for quotes and emphasis. */
+  --text-text-md-regular-underlined: 400 16px/24px var(--font-sans); /* Text md, regular underlined. Default body copy and input text. Underlined: for inline text links. */
+  --text-text-md-medium-underlined: 500 16px/24px var(--font-sans); /* Text md, medium underlined. Default body copy and input text. Underlined: for inline text links. */
+  --text-text-md-semibold-underlined: 700 16px/24px var(--font-sans); /* Text md, semibold underlined. Default body copy and input text. Underlined: for inline text links. Set at weight 700 in Figma, heavier than its Semibold name. */
+  --text-text-sm-regular: 400 14px/20px var(--font-sans); /* Text sm, regular. Dense UI copy: labels, buttons, table cells, menus. */
+  --text-text-sm-medium: 500 14px/20px var(--font-sans); /* Text sm, medium. Dense UI copy: labels, buttons, table cells, menus. */
+  --text-text-sm-semibold: 600 14px/20px var(--font-sans); /* Text sm, semibold. Dense UI copy: labels, buttons, table cells, menus. */
+  --text-text-sm-bold: 700 14px/20px var(--font-sans); /* Text sm, bold. Dense UI copy: labels, buttons, table cells, menus. */
+  --text-text-sm-regular-underlined: 400 14px/20px var(--font-sans); /* Text sm, regular underlined. Dense UI copy: labels, buttons, table cells, menus. Underlined: for inline text links. */
+  --text-text-sm-medium-underlined: 500 14px/20px var(--font-sans); /* Text sm, medium underlined. Dense UI copy: labels, buttons, table cells, menus. Underlined: for inline text links. */
+  --text-text-sm-semibold-underlined: 700 14px/20px var(--font-sans); /* Text sm, semibold underlined. Dense UI copy: labels, buttons, table cells, menus. Underlined: for inline text links. Set at weight 700 in Figma, heavier than its Semibold name. */
+  --text-text-xs-regular: 400 12px/18px var(--font-sans); /* Text xs, regular. Captions, badges, helper text and metadata. */
+  --text-text-xs-medium: 500 12px/18px var(--font-sans); /* Text xs, medium. Captions, badges, helper text and metadata. */
+  --text-text-xs-semibold: 600 12px/18px var(--font-sans); /* Text xs, semibold. Captions, badges, helper text and metadata. */
+  --text-text-xs-bold: 700 12px/18px var(--font-sans); /* Text xs, bold. Captions, badges, helper text and metadata. */
+  --text-text-xss-regular: 400 10px/16px var(--font-sans); /* Text xss, regular. Micro labels only, such as chart axes. 10px is below comfortable reading size. */
+  --text-text-xss-medium: 500 10px/16px var(--font-sans); /* Text xss, medium. Micro labels only, such as chart axes. 10px is below comfortable reading size. */
+  --text-text-xss-semibold: 600 10px/16px var(--font-sans); /* Text xss, semibold. Micro labels only, such as chart axes. 10px is below comfortable reading size. */
+  --text-text-xss-bold: 700 10px/16px var(--font-sans); /* Text xss, bold. Micro labels only, such as chart axes. 10px is below comfortable reading size. */
+}
+.display-2xl-regular {
+  font-family: var(--font-sans);
+  font-size: 72px;
+  line-height: 90px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.display-2xl-medium {
+  font-family: var(--font-sans);
+  font-size: 72px;
+  line-height: 90px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.display-2xl-semibold {
+  font-family: var(--font-sans);
+  font-size: 72px;
+  line-height: 90px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.display-2xl-bold {
+  font-family: var(--font-sans);
+  font-size: 72px;
+  line-height: 90px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.display-xl-regular {
+  font-family: var(--font-sans);
+  font-size: 60px;
+  line-height: 72px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.display-xl-medium {
+  font-family: var(--font-sans);
+  font-size: 60px;
+  line-height: 72px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.display-xl-semibold {
+  font-family: var(--font-sans);
+  font-size: 60px;
+  line-height: 72px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.display-xl-bold {
+  font-family: var(--font-sans);
+  font-size: 60px;
+  line-height: 72px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.display-lg-regular {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 60px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.display-lg-medium {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 60px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.display-lg-semibold {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 60px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.display-lg-bold {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 60px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.display-md-regular {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.display-md-medium {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.display-md-semibold {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.display-md-bold {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.display-sm-regular {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.display-sm-medium {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.display-sm-semibold {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.display-sm-bold {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.display-sm-medium-italic {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 44px;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.display-xs-regular {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.display-xs-medium {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.display-xs-semibold {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.display-xs-bold {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.display-xs-medium-italic {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 36px;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.text-xl-regular {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-xl-medium {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.text-xl-semibold {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.text-xl-bold {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.text-xl-regular-italic {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.text-xl-medium-italic {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.text-xl-semibold-italic {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.text-xl-bold-italic {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.text-xl-regular-underlined {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-lg-regular {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-lg-medium {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.text-lg-semibold {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.text-lg-bold {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.text-lg-regular-italic {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.text-lg-medium-italic {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.text-lg-semibold-italic {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.text-lg-bold-italic {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.text-lg-regular-underlined {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-lg-medium-underlined {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.text-lg-semibold-underlined {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.text-md-regular {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-md-medium {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.text-md-semibold {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.text-md-bold {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.text-md-regular-italic {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.text-md-medium-italic {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.text-md-semibold-italic {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.text-md-bold-italic {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.text-md-regular-underlined {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-md-medium-underlined {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.text-md-semibold-underlined {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.text-sm-regular {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-sm-medium {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.text-sm-semibold {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.text-sm-bold {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.text-sm-regular-underlined {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-sm-medium-underlined {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.text-sm-semibold-underlined {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.text-xs-regular {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-xs-medium {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.text-xs-semibold {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.text-xs-bold {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.text-xss-regular {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-xss-medium {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.text-xss-semibold {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.text-xss-bold {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter_24pt-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter_24pt-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter_24pt-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter_24pt-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Added from tokens.json: color tokens missing from the generated tokens.css (the hue utility scales used by Badge). */
+:root, [data-theme="light"] {
+  --utility-gray-blue-50: #f8f9fc;
+  --utility-gray-blue-200: #d5d9eb;
+  --utility-gray-blue-500: #4e5ba6;
+  --utility-gray-blue-700: #363f72;
+  --utility-blue-50: #eff8ff;
+  --utility-blue-200: #b2ddff;
+  --utility-blue-500: #2e90fa;
+  --utility-blue-700: #175cd3;
+  --utility-indigo-50: #eef4ff;
+  --utility-indigo-200: #c7d7fe;
+  --utility-indigo-500: #6172f3;
+  --utility-indigo-700: #3538cd;
+  --utility-purple-50: #f4f3ff;
+  --utility-purple-200: #d9d6fe;
+  --utility-purple-500: #7a5af8;
+  --utility-purple-700: #5925dc;
+  --utility-pink-50: #fdf2fa;
+  --utility-pink-200: #fcceee;
+  --utility-pink-500: #ee46bc;
+  --utility-pink-700: #c11574;
+  --utility-orange-50: #fef6ee;
+  --utility-orange-200: #f9dbaf;
+  --utility-orange-500: #ef6820;
+  --utility-orange-700: #b93815;
+}
+[data-theme="dark"] {
+  --utility-gray-blue-50: #101323;
+  --utility-gray-blue-200: #293056;
+  --utility-gray-blue-700: #b3b8db;
+  --utility-blue-50: #102a56;
+  --utility-blue-200: #1849a9;
+  --utility-blue-700: #84caff;
+  --utility-indigo-50: #1f235b;
+  --utility-indigo-200: #2d31a6;
+  --utility-indigo-700: #a4bcfd;
+  --utility-purple-50: #27115f;
+  --utility-purple-200: #4a1fb8;
+  --utility-purple-700: #bdb4fe;
+  --utility-pink-50: #4e0d30;
+  --utility-pink-200: #9e165f;
+  --utility-pink-700: #faa7e0;
+  --utility-orange-50: #511c10;
+  --utility-orange-200: #932f19;
+  --utility-orange-700: #f7b27a;
+}

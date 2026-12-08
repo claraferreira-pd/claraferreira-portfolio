@@ -1,0 +1,176 @@
+
+  /* Layout: Aurora app shell (48px topbar, 170px sidebar on bg-tertiary) with a bg-primary content panel.
+     Inside the panel: PageHeader, a properties row, then a two-column body (brief sections | request chat). */
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg-tertiary); color: var(--text-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  #app { height: 100%; }
+  .shell { height: 100%; display: grid; grid-template-rows: 48px minmax(0, 1fr); }
+  .shell__body { display: flex; min-height: 0; }
+  .panel { flex: 1; min-width: 0; margin: var(--spacing-md) var(--spacing-md) 0 0; background: var(--bg-primary); border: 1px solid var(--border-secondary); border-bottom: 0; border-radius: var(--radius-2xl) var(--radius-2xl) 0 0; overflow-y: auto; }
+  .panel__inner { box-sizing: border-box; width: 100%; padding: var(--spacing-3xl) var(--container-padding-desktop) var(--spacing-5xl); display: grid; gap: var(--spacing-3xl); }
+
+  /* Properties row */
+  .props { display: grid; grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); gap: var(--spacing-xl) var(--spacing-3xl); padding-bottom: var(--spacing-3xl); border-bottom: 1px solid var(--border-secondary); align-items: start; }
+  .field { display: grid; gap: var(--spacing-sm); align-content: start; min-width: 0; }
+  .field .aurora-datepicker, .field .aurora-datepicker__trigger { width: 100%; }
+  .field .aurora-datepicker__trigger { height: 44px; justify-content: flex-start; }
+
+  /* Title row inside PageHeader */
+  .title { display: inline; }
+  .title__badge { display: inline-flex; vertical-align: middle; margin-left: var(--spacing-md); position: relative; top: -3px; }
+  .title__edit { display: inline-flex; vertical-align: middle; margin-left: var(--spacing-xs); position: relative; top: -3px; opacity: 0; transition: opacity 150ms ease; }
+  /* Rename shows on hover over the title, and stays reachable by keyboard (focus reveals it). Touch screens have no hover, so it stays visible there. */
+  .title:hover .title__edit, .title__edit:focus-within { opacity: 1; }
+  @media (hover: none) { .title__edit { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .title__edit { transition: none; } }
+
+  /* Two-column body */
+  .layout { display: grid; grid-template-columns: minmax(0, 62fr) 24px minmax(0, 38fr); column-gap: var(--spacing-md); align-items: start; }
+  .layout.is-dragging { cursor: col-resize; user-select: none; }
+
+  /* DivSlider (Aurora 4.0, node 28186:5781): 24px column, two 1px rules around a 20px dots-drag icon, 4px gap, 2px side padding. */
+  .divslider { position: sticky; top: var(--spacing-3xl); box-sizing: border-box; width: 24px; height: calc(100dvh - 160px); min-height: 360px; padding: 0 2px; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-xs); cursor: col-resize; touch-action: none; border-radius: var(--radius-sm); color: var(--fg-tertiary); }
+  .divslider__rule { flex: 1 0 0; width: 1px; min-height: 1px; background: var(--fg-tertiary); }
+  /* Light mode: the rule matches the card borders (border-secondary); the drag dots keep fg-tertiary so the handle stays easy to find. */
+  :root:not([data-theme="dark"]) .divslider__rule { background: var(--border-secondary); }
+  .divslider__dots { flex: none; width: 20px; height: 20px; display: block; }
+  .divslider:focus { outline: none; }
+  .divslider:focus-visible { box-shadow: var(--ring-gray); }
+  .divslider.is-disabled { cursor: default; color: var(--fg-disabled_subtle); }
+  .divslider.is-disabled .divslider__rule { background: var(--border-secondary); }
+  .stack { display: grid; gap: var(--spacing-xl); min-width: 0; }
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-xl); min-height: 36px; }
+  .toolbar__meta { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-tertiary); }
+
+  /* Collapsible section card */
+  .card { container-type: inline-size; background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); min-width: 0; }
+  .card__head { display: flex; align-items: center; gap: var(--spacing-lg); padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-xl) var(--spacing-2xl); cursor: pointer; }
+  .card__titles { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .card__title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--text-primary); }
+  .card__sub { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-tertiary); }
+  .card__chev svg { transition: transform 150ms ease; }
+  .card.is-closed .card__chev svg { transform: rotate(180deg); }
+  .card__body { display: grid; gap: var(--spacing-2xl); padding: var(--spacing-xs) var(--spacing-2xl) var(--spacing-2xl); border-top: 1px solid var(--border-secondary); padding-top: var(--spacing-2xl); }
+  .ficon { flex: none; box-sizing: border-box; width: 36px; height: 36px; display: grid; place-items: center; background: var(--bg-primary); border: 1px solid var(--featured-icon-modern-border); border-radius: var(--radius-md); box-shadow: var(--shadow-xs); color: var(--fg-secondary); }
+  .ficon svg { width: 20px; height: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-2xl) var(--spacing-xl); }
+  .grid-2 > .span { grid-column: 1 / -1; }
+
+  /* Uploads */
+  .links { display: flex; gap: var(--spacing-lg); align-items: flex-end; }
+  .links > :first-child { flex: 1; min-width: 0; }
+  .bulk { display: flex; gap: var(--spacing-xl); align-items: center; flex-wrap: wrap; }
+  .bulk > :last-child { margin-left: auto; }
+  .queue { display: grid; gap: var(--spacing-lg); }
+  .queue__label { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-secondary); }
+
+  /* Brand details */
+  .subhead { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--text-primary); }
+  .dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-2xl) var(--spacing-3xl); margin: 0; }
+  .dl div { display: grid; gap: var(--spacing-xxs); min-width: 0; }
+  .dl dt { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-secondary); }
+  .dl dd { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-tertiary); overflow-wrap: anywhere; }
+  .dl a { color: var(--text-brand-secondary); font-weight: 600; text-decoration: none; }
+  .dl a:hover { text-decoration: underline; }
+  .dl a:focus-visible { outline: none; box-shadow: var(--ring-brand); border-radius: var(--radius-xs); }
+
+  /* Right column */
+  .aside { position: sticky; top: var(--spacing-3xl); display: grid; gap: var(--spacing-lg); min-width: 0; }
+  .aside .aurora-chat { height: calc(100dvh - 210px); min-height: 520px; }
+  .aside__empty { background: var(--bg-secondary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); padding: var(--spacing-5xl) var(--spacing-3xl); display: grid; place-items: center; min-height: 420px; }
+
+  /* More actions menu: Aurora menu (AccountMenu styles) anchored under the dots button, right-aligned. */
+  .more { position: relative; display: inline-flex; }
+  .more__menu { position: absolute; top: calc(100% + var(--spacing-xs)); right: 0; z-index: 30; }
+  @media (max-width: 639px) {
+    .aurora-page-header__actions { flex-wrap: nowrap; width: 100%; }
+    .aurora-page-header__actions .header-primary { flex: 1; }
+  }
+  .more__menu .aurora-menu { padding-top: var(--spacing-xs); }
+  /* Grid tracks shrink with the screen: long hints, emails and file names wrap instead of widening the page. */
+  .panel__inner, .stack, .card__body, .queue, .aside { grid-template-columns: minmax(0, 1fr); }
+  .card__body > *, .queue > * { min-width: 0; }
+  .aurora-file-upload { max-width: 100%; box-sizing: border-box; }
+  .aurora-file-upload__hint { overflow-wrap: anywhere; }
+  /* Header meta: PageHeader's divider moves below the badge row, so title, meta and actions read as one header. */
+  .aurora-page-header__inner { border-bottom: 0; padding-bottom: 0; }
+  .header { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-xl); padding-bottom: var(--spacing-2xl); border-bottom: 1px solid var(--border-secondary); }
+  .byline { display: inline-flex; align-items: center; gap: var(--spacing-md); flex-wrap: wrap; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-md) 0; margin: 0; padding: 0; list-style: none; }
+  .meta__item { display: inline-flex; align-items: center; gap: var(--spacing-md); padding: 0 var(--spacing-lg); border-left: 1px solid var(--border-secondary); min-height: 24px; }
+  .meta__item:first-child { padding-left: 0; border-left: 0; }
+  .meta__label { font-size: 14px; line-height: 20px; color: var(--text-tertiary); white-space: nowrap; }
+
+  /* Badge dropdown: a Badge is the trigger; the options open in an Aurora menu. */
+  .bsel { position: relative; display: inline-flex; }
+  .bsel__btn { display: inline-flex; padding: 0; margin: 0; border: 0; background: none; font: inherit; cursor: pointer; border-radius: var(--radius-full); }
+  .bsel__btn:hover .aurora-badge { filter: brightness(0.97); }
+  .bsel__btn:focus { outline: none; }
+  .bsel__btn:focus-visible { box-shadow: var(--ring-gray); }
+  .bsel__menu { position: absolute; top: calc(100% + var(--spacing-xs)); left: 0; z-index: 40; }
+  .bsel__menu .aurora-menu { padding-top: var(--spacing-xs); max-height: min(600px, 70vh); overflow-y: auto; }
+  .bsel__menu .aurora-menu__text { flex: 1; min-width: 0; }
+  .opt { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); }
+  .opt__check { flex: none; width: 20px; height: 20px; color: var(--fg-brand-primary); }
+
+  /* Dates: DatePicker keeps its calendar, its trigger takes the gray md Badge look. */
+  .meta .aurora-datepicker__trigger { height: auto; min-height: 0; padding: var(--spacing-xxs) 10px; gap: var(--spacing-xs); border: 1px solid var(--utility-gray-200); border-radius: var(--radius-full); background: var(--utility-gray-50); color: var(--utility-gray-700); box-shadow: none; font-size: 14px; line-height: 20px; font-weight: 500; }
+  .meta .aurora-datepicker__trigger:hover { background: var(--utility-gray-100, var(--utility-gray-50)); }
+  .meta .aurora-datepicker__trigger .aurora-btn__icon { display: none; }
+  .meta .aurora-datepicker__trigger:focus-visible, .meta .aurora-datepicker__trigger.is-open { box-shadow: var(--ring-gray); }
+
+  @media (max-width: 639px) {
+    .meta { gap: var(--spacing-lg) var(--spacing-xl); }
+    .meta__item { padding: 0; border-left: 0; }
+  }
+/* Section icons: Aurora featured icon, dark type (solid square, white icon), one color per section. */
+  .ficon--solid { border: 0; box-shadow: none; color: var(--fg-white); background: var(--section-color, var(--utility-gray-500)); }
+  .ficon--details { --section-color: var(--utility-purple-500); }
+  .ficon--description { --section-color: var(--utility-warning-400); }
+  .ficon--text { --section-color: var(--utility-blue-500); }
+  .ficon--technical { --section-color: var(--utility-orange-500); }
+  .ficon--assets { --section-color: var(--utility-indigo-500); }
+  .ficon--inspiration { --section-color: var(--utility-success-400); }
+  .ficon--brand { --section-color: var(--utility-gray-500); }
+  .ficon--collaborators { --section-color: var(--utility-error-600); }
+
+  /* Scrollbars: Aurora's thin pattern (bg-quaternary thumb on a transparent track), everywhere on the page. */
+  * { scrollbar-width: thin; scrollbar-color: var(--bg-quaternary) transparent; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--bg-quaternary); border-radius: var(--radius-full); }
+
+  /* Desktop: header stays put, the brief scrolls on its own and the chat always fills the visible height, so the message box is never below the fold. */
+  @media (min-width: 1181px) {
+    .panel__inner { height: 100%; grid-template-rows: auto minmax(420px, 1fr); padding-bottom: var(--spacing-3xl); }
+    .layout { min-height: 0; height: 100%; align-items: stretch; }
+    .layout > .stack { min-height: 0; overflow-y: auto; align-content: start; padding: 2px var(--spacing-xs) var(--spacing-3xl) 2px; margin: -2px 0 0 -2px; }
+    .divslider { position: static; height: auto; min-height: 0; }
+    .aside { position: static; height: 100%; min-height: 0; grid-template-rows: auto minmax(0, 1fr); }
+    .aside > [role="tabpanel"] { min-height: 0; }
+    .aside .aurora-chat { height: 100%; min-height: 0; max-height: none; }
+    .aside__empty { box-sizing: border-box; height: 100%; min-height: 0; }
+  }
+  /* Stacked layouts: the chat is never taller than the screen. */
+  @media (max-width: 1180px) {
+    .aside .aurora-chat { height: min(640px, calc(100dvh - 140px)); min-height: 360px; }
+  }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  @media (max-width: 1180px) {
+    .layout { grid-template-columns: minmax(0, 1fr) !important; row-gap: var(--spacing-3xl); }
+    .divslider { display: none; }
+    .aside { position: static; }
+    .aside .aurora-chat { height: 640px; min-height: 0; }
+  }
+  @media (max-width: 639px) {
+    .panel { margin: var(--spacing-md) var(--spacing-md) 0; }
+    .panel__inner { padding: var(--spacing-2xl) var(--container-padding-mobile) var(--spacing-4xl); gap: var(--spacing-2xl); }
+    .props { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-xl); }
+    .grid-2, .dl { grid-template-columns: minmax(0, 1fr); }
+    .card__head { padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-lg) var(--spacing-xl); }
+    .card__body { padding: var(--spacing-xl); }
+  }
+  /* Narrow panels after resizing: stack two-up fields inside the card. */
+  @container (max-width: 520px) { .grid-2, .dl { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .card__chev svg { transition: none; } }

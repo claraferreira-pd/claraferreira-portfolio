@@ -1,0 +1,10 @@
+/* ---------- case study: design confidence checker ---------- */
+.ctext ul{margin-top:16px}.ctext ul+p{margin-top:16px}
+.crit{width:100%;border-collapse:collapse;margin:28px 0;font-size:13px;line-height:20px}
+.crit th{text-align:left;font-weight:400;color:var(--soft);font-size:12px;padding:0 12px 10px 0}
+.crit td{padding:12px 12px 12px 0;border-top:1px solid var(--rule);vertical-align:top}
+.crit tr:last-child td{border-bottom:1px solid var(--rule)}
+.crit td:nth-child(2){font-family:var(--serif);font-size:20px;line-height:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.crit td:nth-child(3){color:var(--soft)}
+#checker .ctext>div>.rules:first-child{margin-top:0}
+@media (max-width:599px){.crit td:nth-child(3){font-size:12px}}
