@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Design Confidence Checker — prototype</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="bundle.css">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="dcc.css">
+</head>
+<body>
+<div id="app"></div>
+<script>
+  /* Light mode by default, whatever the viewer's system setting. Dark mode stays available from the account menu. */
+  document.documentElement.setAttribute("data-theme", "light");
+</script>
+<script src="react.production.min.js"></script>
+<script src="react-dom.production.min.js"></script>
+<script src="bundle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Personal portfolio of Clara Ferreira, Product Designer (fintech, payments and SaaS).
 
-The site is a single self-contained `index.html`: Home, About and the Subscription Management case study, which includes a live, clickable prototype of the billing console. Names and figures inside the prototype are fictional.
+The site is a single self-contained `index.html`: Home, About and two case studies (Design Confidence Checker and Subscription Management), each with a live, clickable prototype. Names and figures inside the prototype are fictional.
 
 ## Structure
 
@@ -12,6 +12,8 @@ scripts/build.py            builds index.html from src/
 src/template.html           Home, About, footer, styles and page logic
 src/case-billing.html       Subscription Management case study
 src/case-billing.css        case study styles
+src/case-dcc.html          Design Confidence Checker case study (+ case-dcc.css)
+src/prototype/checker/      checker prototype, copied to /checker by the build
 src/prototype/              interactive billing console embedded in the case study
 src/img/, src/assets/       photos, screenshots and company logos
 ```
