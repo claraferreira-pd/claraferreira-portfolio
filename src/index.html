@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio - Clara Ferreira</title>
+<meta name="claude:search" content="Personal portfolio website of product designer Clara Ferreira: home with projects and experience, an about page, and two case studies (Design Confidence Checker and Subscription Management) with working prototypes. Dark navy page with large serif type and a portrait on the left.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Clara Ferreira, Product Designer. Fintech, payments and SaaS: regulated flows, product thinking and fast, AI-assisted prototyping.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fira+Mono:wght@400;500&family=Tinos:ital@0;1&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* Layout: two-column split — sticky portrait left, editorial serif column right; collapses to one column under 1024px. Deliberately single dark theme. */
+:root{--bg:#1E375C;--ink:#EEEEEE;--ink-hi:#FFFFFF;--rule:#566F94;--btn:#181E2E;--btn-h:#0f1420;--muted:#495D6D;--soft:#B9C4D4;
+--serif:"Tinos","Times New Roman",Times,serif;--mono:"Fira Mono",ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:13px;line-height:18px;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}a:hover{color:var(--ink-hi)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px;border-radius:2px}
+::selection{background:var(--ink);color:var(--bg)}
+.wrap{padding-block:20px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));max-width:1440px;margin:0 auto}
+.rule{border-top:1px solid var(--rule)}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.page{display:none;position:relative}.page.on{display:block}.page.on.boot{animation:fade .3s cubic-bezier(.16,1,.3,1) both}
+/* page transition: slide up + fade out, brief ink flash, new page rises in */
+:root{--ease-in:cubic-bezier(.7,0,.84,0);--ease-out:cubic-bezier(.16,1,.3,1)}
+.veil{position:fixed;inset:0;background:var(--ink);opacity:0;pointer-events:none;z-index:50;transition:opacity .3s var(--ease-out)}
+.veil.on{opacity:.08;transition:opacity .15s var(--ease-in)}
+.page.leave{opacity:0;transform:translateY(-8px);transition:opacity .15s var(--ease-in),transform .15s var(--ease-in)}
+.page.enter{opacity:0;transform:translateY(8px);transition:none}
+.page.enter.go{opacity:1;transform:none;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+@keyframes fade{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* nav */
+.nav{display:flex;gap:37px;padding-top:20px}
+.nav a{position:relative;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav a:hover::after,.nav a.cur::after{transform:scaleX(1)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;grid-template-areas:"nav text" ". icon" "img ."}
+.hero .nav{grid-area:nav;align-self:start}
+.hero h1{grid-area:text;font-size:46px;line-height:47px;padding-top:28px;text-wrap:pretty;min-height:357px}
+.about .hero h1{min-height:169px}
+.hero .icon{grid-area:icon;width:43px;height:51px;display:block}
+.hero .img-space{grid-area:img;height:398px}
+.stick{position:absolute;left:0;bottom:0;width:calc(50% - 10px);pointer-events:none}
+/* desktop: the photo never grows taller than the window, so it is always fully visible */
+.stick .img{display:block;position:sticky;top:60px;height:min(398px,calc(100vh - 80px));width:auto;aspect-ratio:453/398;max-width:100%;object-fit:cover;pointer-events:auto}
+.about .stick .img{aspect-ratio:3/2}
+.bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;margin-top:100px}
+.bio p{grid-column:2;font-size:36px;line-height:40px;text-wrap:pretty}
+/* sections */
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px}
+.sec>.col{grid-column:2;min-width:0}
+/* section title pins to the top while its own rows scroll under it; --head is its full height */
+.page.home,.page.about{--head:118px}
+.grp>h2{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule);font-size:20px;line-height:24px;padding:60px 0 33px}
+.grp>h2+.rule{border-top-color:transparent}
+.grp+.grp{margin-top:40px}
+.sec .grp:first-child{margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 10px;border-radius:5px;background:var(--btn);color:var(--ink);font:inherit;font-size:13px;border:0;cursor:pointer;transition:background .2s}
+.btn .ar{display:inline-block;transition:transform .2s}
+a.btn:hover,button.btn:hover{background:var(--btn-h);color:var(--ink-hi)}a.btn:hover .ar{transform:translateX(3px)}
+.btn.soon{background:var(--muted);cursor:default}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;padding-top:20px}
+.row>div{min-width:0}
+.row h3{font-size:36px;line-height:40px}
+.proj{margin-bottom:80px}.proj:last-of-type{margin-bottom:0}
+.proj h3{max-width:460px;text-wrap:pretty;font-size:44px;line-height:46px}
+.proj h3{margin-top:0}
+.sum,.impact{margin-top:14px;max-width:440px;color:var(--soft);font-size:14px;line-height:22px;text-wrap:pretty}
+footer .who .where{color:var(--soft);margin-bottom:8px}
+.proj .btn{margin-top:40px}
+.job{padding-bottom:40px}
+.job .meta{padding-top:2px}
+.job h3{margin-top:24px;font-size:24px;line-height:30px}
+.logo{width:82px;height:82px;display:block}
+.ufpb{width:55px;height:79px;margin-right:13px;display:block}
+.hobby{padding-bottom:40px}
+.hobby p{font-size:18px;line-height:36px;letter-spacing:.02em;max-width:420px;margin-top:20px}
+.hobby .btn{margin-top:36px}
+.thumb{display:block;width:180px;height:180px;max-width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .35s ease}
+.hobby:hover .thumb{transform:translateY(-3px)}
+/* footer */
+footer{margin-top:120px;padding-top:20px;display:grid;grid-template-columns:315px minmax(0,1fr) auto;gap:0;align-items:start}
+footer .who{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+footer .who .sel{user-select:all}
+footer .copy{margin-top:14px;height:30px;font-size:12px}
+footer .links{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+footer .links a{text-decoration:underline;text-underline-offset:3px}
+footer .links a:hover{text-decoration-thickness:2px}
+/* leaf sized to the footer text so it adds no empty band below */
+footer .fimg{width:auto;height:150px;max-width:100%;object-fit:contain;display:block;justify-self:end}
+/* tablet */
+@media (max-width:1023px){
+.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "text" "icon" "img"}
+.hero h1{font-size:36px;line-height:40px;padding-top:110px;min-height:333px}
+.about .hero h1{padding-top:110px;min-height:213px}
+.hero .img-space{display:none}
+.stick{position:static;width:auto;display:flex;justify-content:flex-end;pointer-events:auto}
+.stick .img{position:static;width:453px;height:398px;aspect-ratio:auto}
+.about .stick .img{width:597px}
+.bio,.sec{grid-template-columns:minmax(0,1fr)}.bio p,.sec>.col{grid-column:1}
+.bio p{font-size:28px;line-height:34px}
+.grp>h2{font-size:18px;line-height:22px;padding:max(20px,env(safe-area-inset-top,0px)) 0 16px}
+.grp+.grp{margin-top:72px}.sec .grp:first-child{margin-top:60px}
+.row h3{font-size:28px;line-height:32px}
+.proj h3{max-width:460px;font-size:36px;line-height:40px}
+.job h3{font-size:22px;line-height:28px}
+footer{grid-template-columns:315px minmax(0,1fr) auto}
+}
+/* mobile */
+@media (max-width:599px){
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.nav{gap:28px}
+.hero h1{font-size:22px;line-height:27px;padding-top:56px;min-height:0;padding-bottom:40px}
+.about .hero h1{min-height:0}
+.stick .img{width:100%;height:auto;aspect-ratio:335/303;margin-top:40px}
+.about .stick .img{width:100%;aspect-ratio:335/224}
+.bio{margin-top:80px}.bio p{font-size:22px;line-height:27px}
+.grp>h2{font-size:16px;line-height:20px;padding:max(16px,env(safe-area-inset-top,0px)) 0 14px}.grp+.grp{margin-top:56px}
+.row h3{font-size:22px;line-height:27px}
+.job h3{font-size:20px;line-height:26px}
+.proj h3{font-size:28px;line-height:32px}
+.logo{width:64px;height:64px}
+.hobby.row{grid-template-columns:minmax(0,1fr)}
+.hobby p{font-size:16px;line-height:29px}
+footer{grid-template-columns:1fr;row-gap:20px}footer{grid-template-columns:minmax(0,1fr) auto;column-gap:16px}footer .who{grid-column:1/-1}footer .fimg{height:110px}
+}
+/* scroll reveal: only applied by script to content below the first screen */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
+.rv.in{opacity:1;transform:none}
+.rv .thumb,.rv .logo,.rv .ufpb{opacity:0;transform:translateY(14px) scale(.97);transition:opacity .9s cubic-bezier(.22,.61,.36,1) .15s,transform 1.1s cubic-bezier(.22,.61,.36,1) .15s}
+.rv.in .thumb,.rv.in .logo,.rv.in .ufpb{opacity:1;transform:none}
+.rv.in.hobby:hover .thumb{transform:translateY(-3px)}
+.stick .img{transition:opacity .6s ease}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page.on.boot{animation:none}.veil{display:none}*{transition:none!important}.rv,.rv .thumb,.rv .logo,.rv .ufpb{opacity:1!important;transform:none!important}}
+/* ---------- case study ---------- */
+.chero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px}
+.chero .nav{align-self:start}
+.chead{padding-top:28px}
+.back{display:inline-flex;gap:6px;color:var(--soft);margin-bottom:28px}.back:hover{color:var(--ink-hi)}
+.chead h1{font-size:46px;line-height:47px;text-wrap:balance}
+.cmeta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:56px;padding-top:20px;border-top:1px solid var(--rule)}
+.cmeta dt{color:var(--soft);font-size:12px}
+.cmeta dd{margin-top:4px}
+.fig{margin:0}
+.fig img{display:block;width:100%;height:auto;border-radius:6px;background:#F2F4F7}
+.fig figcaption{margin-top:12px;font-size:12px;color:var(--soft)}
+.fig.wide{margin-top:100px}
+.ctext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;margin-top:100px}
+.ctext>div{grid-column:2;min-width:0}
+.ctext h2{font-size:36px;line-height:40px;margin-bottom:32px}
+.ctext h3,.ctext-in h3{font-size:28px;line-height:32px;margin-bottom:24px}
+.ctext p,.ctext-in p,.ctext li{font-size:15px;line-height:28px;letter-spacing:.02em;max-width:520px;text-wrap:pretty}
+.ctext p+p,.ctext-in p+p{margin-top:16px}
+.ctext ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ctext ul li{padding-left:24px;position:relative}.ctext ul li::before{content:"—";position:absolute;left:0;color:var(--soft)}
+.statement{margin:140px auto 0;max-width:860px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px}
+.statement p{font-size:56px;line-height:58px;text-wrap:balance}
+.statement.small p{font-size:36px;line-height:40px}
+.statement span{font-size:15px;line-height:28px;letter-spacing:.02em;max-width:560px;color:var(--ink);text-wrap:pretty}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:center;margin-top:120px}
+.split .ctext-in{padding-left:min(60px,4vw)}
+.split.rev .ctext-in{padding-left:0;padding-right:min(60px,4vw)}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:20px;justify-content:start}
+.phones .fig img{border-radius:18px}
+.rules{list-style:none}
+.rules li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--rule);max-width:none}
+.rules li:last-child{border-bottom:1px solid var(--rule)}
+.rules .meta{color:var(--soft);font-size:13px;line-height:28px}
+.rules p{margin:0!important}
+/* prototype embed */
+.proto{margin-top:140px}.proto.top{margin-top:100px}
+.proto-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:36px}
+.proto-head h2{font-size:36px;line-height:40px}
+.proto-head p{font-size:15px;line-height:28px;letter-spacing:.02em;max-width:520px;color:var(--soft)}
+.dev{display:flex;gap:6px;margin-top:8px}
+.dev .btn{background:transparent;border:1px solid var(--rule)}
+.dev .btn.on{background:var(--btn);border-color:var(--btn)}
+.stage{display:flex;justify-content:center}
+.sizer{transition:height .35s cubic-bezier(.16,1,.3,1)}
+.scaler{transform-origin:top left}
+.frame{background:var(--btn);border:1px solid var(--rule);border-radius:10px;padding:0 10px 10px}
+.frame.desktop{width:1240px}.frame.desktop iframe{height:760px}
+.frame.mobile{width:404px;border-radius:36px;padding:0 10px 14px}.frame.mobile iframe{height:780px;border-radius:24px}
+.frame .bar{display:flex;justify-content:space-between;padding:10px 6px;font-size:12px;color:var(--soft)}
+.frame.mobile .bar{justify-content:center}.frame.mobile .bar span:last-child{display:none}
+.frame iframe{display:block;width:100%;border:0;background:#F2F4F7;border-radius:4px}
+.cend{margin-top:160px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cend span{font-size:36px;line-height:40px}
+.cend p{font-size:36px;line-height:40px}
+.cend img{width:43px;height:51px;margin-top:28px}
+.cnav{margin-top:100px;padding-top:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.cnav .next{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
+.cnav .next .meta{color:var(--soft)}
+.cnav .next p{font-size:28px;line-height:32px}
+.proj.row{grid-template-columns:minmax(0,1fr)}
+.stick .ph{position:sticky;top:60px;width:100%}
+.stick .ph .img{position:static}
+.stick .ph.shot .img{opacity:0;pointer-events:none}
+/* project screens: whole image, never cropped; full column width unless the window is too short */
+.stick .alt{position:absolute;top:0;left:0;width:min(calc(100% - 28px),calc((100vh - 80px)*1.626));height:auto;border-radius:6px;opacity:0;transition:opacity .6s ease}
+.stick .alt.on{opacity:1}
+.proj{grid-template-columns:minmax(0,1fr)}
+/* hobby photos are small files, so they stop growing before they blur */
+/* about: portrait and hobby photos share one 3:2 frame, so they crossfade in place */
+.about .stick .alt{width:auto;height:min(398px,calc(100vh - 80px));aspect-ratio:3/2;max-width:100%;object-fit:cover;border-radius:0}
+@media (min-width:1024px){
+.proj>a[tabindex="-1"]{display:none}
+/* one project per screen: its text holds under the title and the next one waits below the fold */
+.hobby .thumb{display:none}
+.hobby.row{grid-template-columns:minmax(0,1fr);padding-bottom:0}
+.proj,.hobby{margin-bottom:0;min-height:calc(112vh - var(--head))}
+.proj>div,.hobby>div{position:sticky;top:calc(var(--head) + 20px);align-self:start;padding-bottom:40px}
+}
+@media (max-width:1023px){.hobby.row{grid-template-columns:minmax(0,1fr)}.hobby .thumb{order:-1;justify-self:start;width:min(100%,420px);height:auto;aspect-ratio:auto;border-radius:6px;margin:0 0 24px}.stick .ph{position:static;width:auto;max-width:100%}.stick .alt{display:none}}
+.proj .thumb-proj{display:block;margin:0 0 28px;width:100%;height:auto;border-radius:6px;transition:transform .35s ease}
+.proj:hover .thumb-proj{transform:translateY(-3px)}
+@media (max-width:1023px){
+.chero{grid-template-columns:minmax(0,1fr)}
+.chead{padding-top:110px}
+.chead h1{font-size:36px;line-height:40px}
+.ctext{grid-template-columns:minmax(0,1fr)}.ctext>div{grid-column:1}
+.split{grid-template-columns:minmax(0,1fr);row-gap:40px}
+.split .ctext-in,.split.rev .ctext-in{padding:0}
+.split.rev .ctext-in{order:2}
+.statement p{font-size:40px;line-height:44px}
+.statement.small p{font-size:28px;line-height:32px}
+}
+@media (max-width:599px){
+.chead{padding-top:56px}
+.chead h1{font-size:26px;line-height:30px}
+.cmeta{grid-template-columns:minmax(0,1fr)}
+.fig.wide,.ctext{margin-top:72px}
+.split{margin-top:80px}
+.ctext h2,.proto-head h2{font-size:24px;line-height:28px}
+.ctext h3,.ctext-in h3{font-size:22px;line-height:27px}
+.statement{margin-top:96px}
+.statement p{font-size:30px;line-height:34px}
+.statement.small p{font-size:22px;line-height:27px}
+.rules li{grid-template-columns:minmax(0,1fr);gap:4px}
+.proj.row{grid-template-columns:minmax(0,1fr)}
+.stick .ph{width:100%}.proj .thumb-proj{margin-bottom:20px}
+.cnav .next{align-items:flex-start;text-align:left}
+}
+/* results + process */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:100px;padding-top:20px;border-top:1px solid var(--rule)}
+.stats p{font-size:72px;line-height:72px;font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:12px;color:var(--soft)}
+.steps{list-style:none}
+.steps li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--rule);max-width:none}
+.steps li:last-child{border-bottom:1px solid var(--rule)}
+.steps .meta{color:var(--soft);font-size:13px;line-height:28px}
+.steps p{margin:0!important}
+.ctext-in .num{display:block;color:var(--soft);margin-bottom:12px}
+.ctext-in .hit{margin-top:28px!important;padding-top:16px;border-top:1px solid var(--rule);color:var(--soft)}
+.ctext-in .hit .serif{font-size:36px;line-height:40px;color:var(--ink);margin-right:10px;letter-spacing:0}
+@media (max-width:1023px){.stats p{font-size:56px;line-height:56px}}
+@media (max-width:599px){
+.stats{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:72px}
+.stats p{font-size:48px;line-height:48px}
+.steps li{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+/* ---------- case study: design confidence checker ---------- */
+.ctext ul{margin-top:16px}.ctext ul+p{margin-top:16px}
+.crit{width:100%;border-collapse:collapse;margin:28px 0;font-size:13px;line-height:20px}
+.crit th{text-align:left;font-weight:400;color:var(--soft);font-size:12px;padding:0 12px 10px 0}
+.crit td{padding:12px 12px 12px 0;border-top:1px solid var(--rule);vertical-align:top}
+.crit tr:last-child td{border-bottom:1px solid var(--rule)}
+.crit td:nth-child(2){font-family:var(--serif);font-size:20px;line-height:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.crit td:nth-child(3){color:var(--soft)}
+#checker .ctext>div>.rules:first-child{margin-top:0}
+@media (max-width:599px){.crit td:nth-child(3){font-size:12px}}
+
+</style>
+
+<style>
+/* REDESIGN LAYER (every page; the base styles above it are the original site, fold this in when convenient).
+   Voice: warm, editorial, hand-made. Idea: an illustrator's portfolio, not a template; her own pinecone drawing replaces the stock leaves.
+   Colour: navy ground kept (60%); one step lighter navy panel for the job list (30%); pinecone orange as the single accent (10%).
+   Type: Young Serif (display, 400) + Figtree (400/500/600). Sizes 12/14/16 body, 20/24/32/40/48 headings.
+   Motion: 150ms hovers, 300ms crossfades, ease-out in, ease-in out; transform and opacity only. */
+:is(#home,#about,#checker,#billing),:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer{
+  --bg:#1E375C;--l1:#24416A;--ink:#F4EEE6;--ink-hi:#FFFFFF;--soft:#C9CED8;--rule:rgba(244,238,230,.16);--line:rgba(244,238,230,.12);
+  --accent:#EB9445;--accent-h:#F2A65F;--on-accent:#1A2C49;--radius:8px;
+  --display:"Young Serif","Tinos",Georgia,serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --m150:150ms;--m200:200ms;--m300:300ms;--e-out:cubic-bezier(.16,1,.3,1);--e-in:cubic-bezier(.7,0,.84,0);
+  font-family:var(--sans);font-size:16px;line-height:1.55;color:var(--ink)}
+:is(#home,#about,#checker,#billing) .serif{font-family:var(--display);font-weight:400;letter-spacing:-.01em}
+:is(#home,#about,#checker,#billing) .rule,:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer.rule{border-top-color:var(--rule)}
+:is(#home,#about,#checker,#billing) a:focus-visible,:is(#home,#about,#checker,#billing) button:focus-visible,:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer a:focus-visible,:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer button:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+/* nav: 44px tap targets, accent underline */
+:is(#home,#about,#checker,#billing) .nav{gap:32px;padding-top:8px;font-size:16px;font-weight:500}
+:is(#home,#about,#checker,#billing) .nav a{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0}
+:is(#home,#about,#checker,#billing) .nav a::after{bottom:8px;height:2px;background:var(--accent);transition:transform var(--m200) var(--e-out)}
+:is(#home,#about,#checker,#billing) .nav .ext{width:14px;height:14px;fill:currentColor;transform:translateY(-1px)}
+/* hero */
+:is(#home,#about,#checker,#billing) .hero h1{font-size:48px;line-height:1.15;padding-top:24px;max-width:15em}
+:is(#home,#about,#checker,#billing) .hero .icon{width:auto;height:64px;margin-top:24px}
+:is(#home,#about,#checker,#billing) .stick .img,:is(#home,#about,#checker,#billing) .stick .alt{border-radius:var(--radius)}
+:is(#home,#about,#checker,#billing) .stick .alt{border:1px solid var(--line);transition:opacity var(--m300) var(--e-out)}
+:is(#home,#about,#checker,#billing) .stick .alt:not(.on){transition:opacity var(--m300) var(--e-in)}
+:is(#home,#about,#checker,#billing) .stick .img{transition:opacity var(--m300) var(--e-out)}
+/* section titles: small sans label, pinned */
+:is(#home,#about){--head:97px}
+:is(#home,#about,#checker,#billing) .grp>h2{font-family:var(--sans);font-weight:600;font-size:16px;line-height:24px;letter-spacing:0;padding:48px 0 24px;color:var(--soft);border-bottom-color:var(--rule)}
+:is(#home,#about,#checker,#billing) .sec .grp:first-child{margin-top:48px}:is(#home,#about,#checker,#billing) .grp+.grp{margin-top:64px}
+/* projects */
+:is(#home,#about,#checker,#billing) .proj h3{font-size:40px;line-height:1.15;max-width:12em}
+:is(#home,#about,#checker,#billing) .sum{font-size:16px;line-height:1.6;color:var(--soft);max-width:34em;margin-top:16px}
+:is(#home,#about,#checker,#billing) .btn{height:44px;padding:0 20px;margin-top:32px;border-radius:var(--radius);background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:16px;font-weight:600;transition:background-color var(--m150) var(--e-out)}
+:is(#home,#about,#checker,#billing) a.btn:hover{background:var(--accent-h);color:var(--on-accent)}
+:is(#home,#about,#checker,#billing) .proj .thumb-proj{border-radius:var(--radius);border:1px solid var(--line)}
+@media (min-width:1024px){:is(#home,#about) :is(.proj,.hobby)>div{top:calc(var(--head) + 24px)}}
+/* work experience and academic: one L1 panel with hairline rows */
+:is(#home,#about,#checker,#billing) .grp>.job:first-of-type{margin-top:24px}
+:is(#home,#about,#checker,#billing) .job{background:var(--l1);border:1px solid var(--line);border-top:0;padding:24px;column-gap:24px}
+:is(#home,#about,#checker,#billing) .grp>h2+.job{border-top:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0}
+:is(#home,#about,#checker,#billing) .job:last-child{border-radius:0 0 var(--radius) var(--radius)}
+:is(#home,#about,#checker,#billing) .grp>h2+.job:last-child{border-radius:var(--radius)}
+:is(#home,#about,#checker,#billing) .job+.job{border-top:1px solid var(--line)}
+:is(#home,#about,#checker,#billing) .job .meta{font-size:14px;line-height:1.5;color:var(--soft);padding-top:0}
+:is(#home,#about,#checker,#billing) .job h3{font-size:24px;line-height:1.25;margin-top:8px}
+:is(#home,#about,#checker,#billing) .impact{font-size:16px;line-height:1.6;color:var(--soft);max-width:34em;margin-top:8px}
+:is(#home,#about,#checker,#billing) .logo{width:64px;height:64px;border-radius:var(--radius)}
+:is(#home,#about,#checker,#billing) .ufpb{width:auto;height:64px;margin:0}
+/* reveal: short and small */
+:is(#home,#about,#checker,#billing) .rv{transform:translateY(8px);transition:opacity var(--m300) var(--e-out),transform var(--m300) var(--e-out)}
+:is(#home,#about,#checker,#billing) .rv .logo,:is(#home,#about,#checker,#billing) .rv .ufpb{transform:none;transition:opacity var(--m300) var(--e-out)}
+:is(#home,#about,#checker,#billing) .rv.in{transform:none}
+/* footer on home: pinecone replaces the leaf */
+footer .fpine{display:none}
+:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer .fimg:not(.fpine){display:none}
+:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer .fpine{display:block;width:auto;height:160px}
+:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer{padding-top:24px;margin-top:96px}
+/* footer audit: 44px link targets, gutter between columns, short reveal (all pages) */
+footer .links a,footer .who a.sel{display:inline-flex;align-items:center;min-height:44px}
+footer .links{gap:0}
+footer{column-gap:32px}
+footer .rv{transform:translateY(8px);transition:opacity 300ms cubic-bezier(.16,1,.3,1),transform 300ms cubic-bezier(.16,1,.3,1)}
+footer .rv.in{transform:none}
+footer .ask{font-family:var(--serif);font-size:20px;line-height:1.25;margin:0 0 4px;max-width:16em}
+/* invitation, then name and place as quieter text, then email and copy */
+footer .who .me{margin-top:8px}footer .who .where{margin-bottom:8px}
+:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer .ask{font-family:var(--display);font-size:24px;line-height:1.25;margin:0 0 4px;color:var(--ink)}
+:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer .who .where{color:var(--soft);margin-bottom:8px}
+:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer .who{gap:4px}
+:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer .who :is(.me,.where){font-size:14px;line-height:1.5;color:var(--soft);margin-bottom:0}
+:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer .who .me{margin-top:8px}
+:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer .who .where{margin-bottom:8px}
+@media (min-width:1024px){:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer{grid-template-columns:320px minmax(0,1fr) auto}}
+:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer .links a{text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer .copy{height:44px;margin-top:16px;padding:0 20px;border-radius:var(--radius);background:var(--l1);border:1px solid var(--rule);color:var(--ink);font-family:var(--sans);font-size:16px;font-weight:500;transition:border-color var(--m150) var(--e-out)}
+:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer .copy:hover{background:var(--l1);border-color:var(--accent)}
+@media (max-width:1023px){
+:is(#home,#about,#checker,#billing) .hero h1{font-size:40px;line-height:1.15;padding-top:96px}
+:is(#home,#about,#checker,#billing) .proj h3{font-size:32px}
+:is(#home,#about,#checker,#billing) .grp>h2{padding:max(24px,env(safe-area-inset-top,0px)) 0 16px}
+}
+@media (max-width:599px){
+:is(#home,#about,#checker,#billing) .nav{gap:4px 20px;flex-wrap:wrap}:is(#home,#about,#checker,#billing) .nav a{white-space:nowrap}
+:is(#home,#about,#checker,#billing) .hero h1{font-size:28px;line-height:1.2;padding-top:48px;padding-bottom:32px}
+:is(#home,#about,#checker,#billing) .hero .icon{height:48px;margin-top:0}
+:is(#home,#about,#checker,#billing) .proj h3{font-size:28px;line-height:1.2}
+:is(#home,#about,#checker,#billing) .job{padding:16px;grid-template-columns:minmax(0,1fr) auto}
+:is(#home,#about,#checker,#billing) .job h3{font-size:20px}
+:is(#home,#about,#checker,#billing) .logo{width:48px;height:48px}:is(#home,#about,#checker,#billing) .ufpb{height:48px}
+:is(#home,#about,#checker,#billing) .grp>h2{padding:max(16px,env(safe-area-inset-top,0px)) 0 16px}
+:is([data-page=home],[data-page=about],[data-page=checker],[data-page=billing]) footer .fpine{height:112px}
+}
+/* about */
+#about .bio p{font-family:var(--display);font-size:28px;line-height:1.3;max-width:24em}
+#about .bio{margin-top:96px}
+#about .bio p+p{margin-top:24px}
+#about .hobby h3{font-size:40px;line-height:1.15}
+#about .hobby p{font-size:16px;line-height:1.6;letter-spacing:0;color:var(--soft);max-width:34em;margin-top:16px}
+#about .hobby .thumb{border-radius:var(--radius);border:1px solid var(--line)}
+@media (max-width:1023px){#about .bio p{font-size:24px;line-height:1.35}#about .hobby h3{font-size:32px}}
+@media (max-width:599px){#about .bio{margin-top:64px}#about .bio p{font-size:20px;line-height:1.4}#about .hobby h3{font-size:28px;line-height:1.2}}
+/* case studies */
+#billing .dev{gap:8px;margin-top:8px}
+#billing .dev .btn{margin-top:0;background:transparent;border:1px solid var(--rule);color:var(--ink);font-weight:500}
+#billing .dev .btn.on{background:var(--l1);border-color:var(--accent)}
+#billing .phones{gap:16px}
+#billing .phones .fig img{border-radius:24px}
+#billing .ctext-in .hit{margin-top:24px!important;padding-top:16px;border-top-color:var(--rule);font-size:16px;color:var(--soft)}
+#billing .ctext-in .hit .serif{font-family:var(--display);font-size:40px;line-height:1.1;color:var(--accent);margin-right:8px}
+:is(#checker,#billing) .chead{padding-top:24px}
+:is(#checker,#billing) .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:16px;color:var(--soft);font-weight:500}
+:is(#checker,#billing) .back:hover{color:var(--ink)}
+:is(#checker,#billing) .ic{width:16px;height:16px;fill:currentColor}
+:is(#checker,#billing) .chead h1{font-size:48px;line-height:1.15}
+:is(#checker,#billing) .cmeta{gap:24px;margin-top:48px;padding-top:24px;border-top-color:var(--rule)}
+:is(#checker,#billing) .cmeta dt{font-size:14px;line-height:1.5;color:var(--soft)}
+:is(#checker,#billing) .cmeta dd{font-size:16px;line-height:1.5;margin-top:4px}
+:is(#checker,#billing) .stats{gap:16px;margin-top:96px;padding-top:0;border-top:0}
+:is(#checker,#billing) .stats>div{background:var(--l1);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+:is(#checker,#billing) .stats p{font-size:64px;line-height:1.1;color:var(--accent)}
+:is(#checker,#billing) .stats span{font-size:16px;line-height:1.5;margin-top:8px;color:var(--soft)}
+:is(#checker,#billing) .proto.top{margin-top:96px}
+:is(#checker,#billing) .proto-head{gap:16px;margin-bottom:32px}
+:is(#checker,#billing) .proto-head h2,:is(#checker,#billing) .ctext h2{font-size:40px;line-height:1.15}
+:is(#checker,#billing) .proto-head p{font-size:16px;line-height:1.6;letter-spacing:0;max-width:34em;color:var(--soft)}
+:is(#checker,#billing) .frame{background:var(--l1);border-color:var(--line);border-radius:var(--radius);padding:0 8px 8px}
+:is(#checker,#billing) .frame .bar{font-size:14px;padding:8px 4px}
+:is(#checker,#billing) .frame iframe{border-radius:4px}
+:is(#checker,#billing) .sizer{transition:none}
+#home video.alt,#home video.thumb-proj{display:block;height:auto;background:#F5F6F8;object-fit:cover}
+:is(#checker,#billing) .demo{display:none;margin:0}
+:is(#checker,#billing) .demo video{display:block;width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);background:var(--l1)}
+:is(#checker,#billing) .demo figcaption{font-size:14px;line-height:1.5;color:var(--soft);margin-top:8px}
+@media (max-width:699px){#checker-proto .stage,#checker-proto .proto-head p{display:none}:is(#checker,#billing) .demo{display:block}}
+:is(#checker,#billing) .ctext{margin-top:96px}
+:is(#checker,#billing) .ctext h2{margin-bottom:24px}
+:is(#checker,#billing) .summary{margin-top:48px}:is(#checker,#billing) .summary .lede{font-family:var(--display);font-size:24px;line-height:1.35;max-width:28em}
+@media (max-width:599px){:is(#checker,#billing) .summary{margin-top:32px}:is(#checker,#billing) .summary .lede{font-size:20px;line-height:1.4}}
+:is(#checker,#billing) :is(h1,h2,h3,.statement p,.cend p){text-wrap:balance}
+:is(#checker,#billing) :is(.ctext,.ctext-in) h3{font-size:32px;line-height:1.2;margin-bottom:16px}
+:is(#checker,#billing) :is(.ctext,.ctext-in) p,:is(#checker,#billing) .ctext li{font-size:16px;line-height:1.6;letter-spacing:0;max-width:34em}
+:is(#checker,#billing) .ctext ul{gap:8px}
+:is(#checker,#billing) .ctext ul li::before{color:var(--accent)}
+:is(#checker,#billing) .statement{margin-top:128px;gap:24px}
+:is(#checker,#billing) .statement p{font-size:48px;line-height:1.15}
+:is(#checker,#billing) .statement.small p{font-size:32px;line-height:1.2}
+:is(#checker,#billing) .statement span{font-size:16px;line-height:1.6;letter-spacing:0;max-width:34em;color:var(--soft)}
+:is(#checker,#billing) .split{margin-top:128px;column-gap:24px}
+:is(#checker,#billing) .split .ctext-in{padding-left:48px}:is(#checker,#billing) .split.rev .ctext-in{padding-left:0;padding-right:48px}
+:is(#checker,#billing) .ctext-in .num{font-size:14px;margin-bottom:8px}
+:is(#checker,#billing) .fig img{border-radius:var(--radius);border:1px solid var(--line)}
+:is(#checker,#billing) .fig figcaption{font-size:14px;line-height:1.5;margin-top:8px}
+/* lists and the criteria table sit on an L1 panel with hairline rows */
+:is(#checker,#billing) :is(.rules,.steps){background:var(--l1);border:1px solid var(--line);border-radius:var(--radius)}
+:is(#checker,#billing) :is(.rules,.steps) li{gap:24px;padding:16px 24px;border-top:1px solid var(--line)}
+:is(#checker,#billing) :is(.rules,.steps) li:first-child{border-top:0}
+:is(#checker,#billing) :is(.rules,.steps) li:last-child{border-bottom:0}
+:is(#checker,#billing) :is(.rules,.steps) .meta{font-size:14px;line-height:1.6;color:var(--soft)}
+:is(#checker,#billing) .crit{border-collapse:separate;border-spacing:0;background:var(--l1);border:1px solid var(--line);border-radius:var(--radius);margin:24px 0;font-size:16px;line-height:1.5}
+:is(#checker,#billing) .crit th{font-size:14px;font-weight:500;padding:16px 16px 8px}
+:is(#checker,#billing) .crit td{padding:16px;border-top:1px solid var(--line)}
+:is(#checker,#billing) .crit tr:last-child td{border-bottom:0}
+:is(#checker,#billing) .crit td:nth-child(2){font-family:var(--display);font-size:20px;line-height:1.2;color:var(--accent)}
+:is(#checker,#billing) .crit td:nth-child(3){font-size:14px}
+:is(#checker,#billing) .cend{margin-top:128px;gap:8px}
+:is(#checker,#billing) .cend span{font-family:var(--sans);font-size:16px;line-height:1.5;color:var(--soft)}
+:is(#checker,#billing) .cend p{font-size:32px;line-height:1.2}
+:is(#checker,#billing) .cend img{width:auto;height:64px;margin-top:24px}
+:is(#checker,#billing) .cnav{margin-top:96px;padding-top:24px;gap:24px}
+:is(#checker,#billing) .cnav .btn{margin-top:0}
+:is(#checker,#billing) .cnav>.btn{background:var(--l1);border:1px solid var(--rule);color:var(--ink);gap:8px}
+:is(#checker,#billing) .cnav>.btn:hover{background:var(--l1);border-color:var(--accent);color:var(--ink)}
+:is(#checker,#billing) .cnav .next{gap:8px}
+:is(#checker,#billing) .cnav .next .meta{font-size:14px}
+:is(#checker,#billing) .cnav .next p{font-size:32px;line-height:1.2}
+@media (max-width:1023px){
+:is(#checker,#billing) .chead{padding-top:96px}:is(#checker,#billing) .chead h1{font-size:40px}
+:is(#checker,#billing) .statement p{font-size:40px}:is(#checker,#billing) .statement.small p{font-size:28px}
+:is(#checker,#billing) .stats p{font-size:56px}
+:is(#checker,#billing) .split .ctext-in,:is(#checker,#billing) .split.rev .ctext-in{padding:0}
+:is(#checker,#billing) .split{row-gap:32px}
+}
+@media (max-width:599px){
+:is(#checker,#billing) .chead{padding-top:48px}:is(#checker,#billing) .chead h1{font-size:28px;line-height:1.2}
+:is(#checker,#billing) .stats{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:64px}
+:is(#checker,#billing) .stats>div{padding:16px 24px}:is(#checker,#billing) .stats p{font-size:48px}
+:is(#checker,#billing) .proto-head h2,:is(#checker,#billing) .ctext h2{font-size:28px;line-height:1.2}
+:is(#checker,#billing) :is(.ctext,.ctext-in) h3{font-size:24px;line-height:1.25}
+:is(#checker,#billing) .statement{margin-top:96px}:is(#checker,#billing) .statement p{font-size:32px;line-height:1.2}:is(#checker,#billing) .statement.small p{font-size:24px;line-height:1.25}
+:is(#checker,#billing) .ctext,:is(#checker,#billing) .proto.top{margin-top:64px}:is(#checker,#billing) .split{margin-top:96px}
+:is(#checker,#billing) :is(.rules,.steps) li{gap:4px;padding:16px}
+:is(#checker,#billing) .crit th{padding:12px 8px 8px}:is(#checker,#billing) .crit td{padding:12px 8px}
+:is(#checker,#billing) .cnav .next p{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){:is(#home,#about,#checker,#billing) .rv{transform:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="veil" aria-hidden="true"></div>
+<div class="wrap">
+<div class="rule"></div>
+
+<!-- HOME -->
+<main class="page home" id="home">
+<section class="hero">
+<nav class="nav"><a href="#home" data-go="home" class="cur">Clara Ferreira</a><a href="#about" data-go="about">About</a><a href="#contact" data-contact="">Contact</a><a href="Clara-Ferreira-Resume.pdf" target="_blank" rel="noopener" aria-label="Resume, PDF (opens in a new tab)">Resume <svg class="ext" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></nav>
+<h1 class="serif">I’m Clara, an AI Product Designer. I design AI features people can trust, and payment flows that have to work the first time.</h1>
+<img class="icon" src="img/pinecone.webp" alt="" width="190" height="320">
+<div class="img-space"></div>
+</section>
+<div class="stick"><div class="ph"><img class="img" src="img/home-portrait.webp" alt="Portrait of Clara Ferreira, smiling outdoors"><video class="alt" data-for="checker" src="img/checker-demo-wide.mp4" poster="img/cover-checker-wide.webp" muted loop playsinline preload="metadata" width="1240" height="760" aria-hidden="true"></video><video class="alt" data-for="billing" src="img/billing-demo-wide.mp4" poster="img/cover-billing-wide.webp" muted loop playsinline preload="metadata" width="1240" height="760" aria-hidden="true"></video></div></div>
+<section class="sec"><div class="col">
+<div class="grp">
+<h2 class="serif">Projects</h2>
+<article class="row rule proj" data-shot="checker"><a href="#checker" data-go="checker" aria-hidden="true" tabindex="-1"><video class="thumb-proj" src="img/checker-demo-wide.mp4" poster="img/cover-checker-wide.webp" muted loop playsinline preload="metadata" width="1240" height="760" aria-hidden="true"></video></a><div><h3 class="serif">Design Confidence Checker</h3><p class="sum">An AI quality gate that reviews every design before it reaches the client, and lets designers overrule it. Quality cancellations fell 60%, and revision requests fell 45%.</p><a class="btn" href="#checker" data-go="checker">See project</a></div></article>
+<article class="row rule proj" data-shot="billing"><a href="#billing" data-go="billing" aria-hidden="true" tabindex="-1"><video class="thumb-proj" src="img/billing-demo-wide.mp4" poster="img/cover-billing-wide.webp" muted loop playsinline preload="metadata" width="1240" height="760" aria-hidden="true"></video></a><div><h3 class="serif">Subscription Management</h3><p class="sum">Backup payment methods and a plan hub built to scale. Failed payments fell 82%, and accounts in dunning fell 84%.</p><a class="btn" href="#billing" data-go="billing">See project</a></div></article>
+</div>
+<div class="grp">
+<h2 class="serif">Work experience</h2>
+<div class="row rule job"><div><div class="meta">NoLimit Creatives / Jun 2025 – present</div><h3 class="serif">Lead Product Designer</h3><p class="impact">I lead design and mentor one designer. An AI brand wizard I designed cut setup time by 80%, and a new free trial lifted trial-to-paid conversion by 15%.</p></div><img class="logo" src="img/logo-nolimit.svg" alt="NoLimit Creatives"></div>
+<div class="row rule job"><div><div class="meta">FazPay / Freelance / May 2025 – Jun 2026</div><h3 class="serif">Lead Product Designer</h3><p class="impact">At an early-stage payments startup, I led two designers, built the design system from scratch and shipped a Pix flow that raised payment completion by 35%.</p></div><img class="logo" src="img/logo-fazpay.svg" alt="FazPay"></div>
+<div class="row rule job"><div><div class="meta">Incentive.me / Feb 2024 – May 2025</div><h3 class="serif">Product Designer / Product Manager</h3><p class="impact">Turning batch payments into a self-service flow cut the operations team’s monthly workload by 86%. A catalog manager operations could run on their own cut development tickets by 20%, and discovery I led for a single payments platform cut operational incidents by 60%.</p></div><img class="logo" src="img/logo-incentive.svg" alt="Incentive.me"></div>
+<div class="row rule job"><div><div class="meta">Dock.tech / Jun 2021 – Nov 2022</div><h3 class="serif">Product Designer</h3><p class="impact">Reworking Pix limits and two other core flows for Central Bank compliance reduced errors and delays by 20%.</p></div><img class="logo" src="img/logo-dock.svg" alt="Dock.tech"></div>
+<div class="row rule job"><div><div class="meta">Degrau / Mar 2021 – Mar 2022</div><h3 class="serif">Project Director</h3><p class="impact">With a team of four designers, I ran app, brand and social projects that grew engagement by 30%.</p></div><img class="logo" src="img/logo-degrau.svg" alt="Degrau"></div>
+</div>
+<div class="grp">
+<h2 class="serif">Academic</h2>
+<div class="row rule job"><div><div class="meta">Universidade Federal da Paraíba /<br>Jul 2020 – Jul 2024</div><h3 class="serif">Bachelor of Product Design</h3></div><img class="ufpb" src="img/logo-ufpb.png" alt="UFPB"></div>
+</div>
+</div></section>
+</main>
+
+<!-- ABOUT -->
+<main class="page about" id="about">
+<section class="hero">
+<nav class="nav"><a href="#home" data-go="home">Clara Ferreira</a><a href="#about" data-go="about" class="cur">About</a><a href="#contact" data-contact="">Contact</a><a href="Clara-Ferreira-Resume.pdf" target="_blank" rel="noopener" aria-label="Resume, PDF (opens in a new tab)">Resume <svg class="ext" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></nav>
+<h1 class="serif">I listen for the problem under the request, then build something real enough to deploy.</h1>
+<img class="icon" src="img/pinecone.webp" alt="" width="190" height="320">
+<div class="img-space"></div>
+</section>
+<div class="stick"><div class="ph"><img class="img" src="img/about-portrait.webp" alt="Clara photographing a historic brick building"><img class="alt" data-for="photography" src="img/hobby-photography.webp" alt="Historic red-brick building overgrown with plants" width="1800" height="1200"><img class="alt" data-for="illustration" src="img/hobby-illustration.webp" alt="Digital illustration of two capoeira players, one mid-kick" width="1800" height="1200"><img class="alt" data-for="hiking" src="img/hobby-hiking.webp" alt="Clara sitting on a cliff edge overlooking a green canyon" width="1800" height="1200"><img class="alt" data-for="music" src="img/hobby-music.webp" alt="Clara playing the violin on stage" width="1800" height="1200"></div></div>
+<section class="bio"><p class="serif">I lead design at NoLimit Creatives, where I work on AI features and mentor one designer. We run weekly critiques and short daily check-ins, and four months after joining he was promoted from junior to mid-level. At FazPay I led two designers and built the design system from scratch.</p><p class="serif">Most of my work starts with listening. People rarely describe the real problem directly, so I listen for what sits under the request. Then I build it with Claude Code. A Kanban prototype that used to take three days now takes an afternoon, and engineering builds from it.</p></section>
+<section class="sec"><div class="col">
+<div class="grp">
+<h2 class="serif">Hobbies</h2>
+<article class="row rule hobby" data-shot="photography"><div><h3 class="serif">Photography</h3><p>I bought my first camera in college and haven’t put it down since. My favorite project documented the cultural heritage of the town around my campus.</p><a class="btn" href="https://lightroom.adobe.com/shares/eec12b3661b2424d81517196eca17a8a" target="_blank" rel="noopener">View my photo album</a></div><img class="thumb" src="img/hobby-photography.webp" alt="Historic red-brick building overgrown with plants" width="1800" height="1200"></article>
+<article class="row rule hobby" data-shot="illustration"><div><h3 class="serif">Digital illustration</h3><p>I started painting digitally during the pandemic. It’s the one place I create without a brief, just for fun.</p><a class="btn" href="https://www.instagram.com/azulao.clara/" target="_blank" rel="noopener">See my illustrations</a></div><img class="thumb" src="img/hobby-illustration.webp" alt="Digital illustration of two capoeira players, one mid-kick" width="1800" height="1200"></article>
+<article class="row rule hobby" data-shot="hiking"><div><h3 class="serif">Hiking</h3><p>I grew up hiking to find hidden waterfalls. It’s still my favorite way to recharge and spend time with my family.</p></div><img class="thumb" src="img/hobby-hiking.webp" alt="Clara sitting on a cliff edge overlooking a green canyon" width="1800" height="1200"></article>
+<article class="row rule hobby" data-shot="music"><div><h3 class="serif">Music</h3><p>Music is a big part of my life. I play the ukulele, I’m learning piano, and I’ve recently gone back to the violin.</p></div><img class="thumb" src="img/hobby-music.webp" alt="Clara playing the violin on stage" width="1800" height="1200"></article>
+</div>
+</div></section>
+</main>
+
+<!-- CASE STUDY: DESIGN CONFIDENCE CHECKER -->
+<main class="page case" id="checker">
+<section class="chero">
+<nav class="nav"><a href="#home" data-go="home">Clara Ferreira</a><a href="#about" data-go="about">About</a><a href="#contact" data-contact="">Contact</a><a href="Clara-Ferreira-Resume.pdf" target="_blank" rel="noopener" aria-label="Resume, PDF (opens in a new tab)">Resume <svg class="ext" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></nav>
+<div class="chead">
+<a class="back" href="#home" data-go="home"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>All projects</a>
+<h1 class="serif">An AI quality gate that explains itself and lets designers say no</h1>
+<dl class="cmeta">
+<div><dt>Role</dt><dd>Design Lead, discovery to launch</dd></div>
+<div><dt>Team</dt><dd>1 PM, 1 engineering lead, Operations</dd></div>
+<div><dt>Platform</dt><dd>Delivery flow, web</dd></div>
+<div><dt>Status</dt><dd>Live since June, shipped in 4 weeks</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="stats cr" aria-label="Results">
+<div><p class="serif">−60%</p><span>cancellations over quality</span></div>
+<div><p class="serif">−45%</p><span>revision requests</span></div>
+<div><p class="serif">4 wks</p><span>first interview to launch</span></div>
+</section>
+
+<section class="ctext summary cr"><div>
+<p class="lede">Customers of a design subscription were cancelling over typos, wrong sizes and missed details. After interviewing three designers and two customers, I led the design of an AI checker that scores every file before delivery. Below 90%, the designer fixes it or overrules the AI. We launched four weeks after the first interview.</p>
+</div></section>
+
+<section class="proto top cr" id="checker-proto">
+<div class="proto-head">
+<h2 class="serif">Try the checker</h2>
+<p>Click Upload designs, add the sample ads and continue. Replace a file, override a score, and see how Continue unlocks only once every file is reviewed. Brands, names and ads in the prototype are fictional.</p>
+</div>
+<figure class="demo"><video src="img/checker-demo.mp4" poster="img/checker-demo-poster.jpg" width="720" height="720" muted loop playsinline preload="metadata" aria-label="Screen recording of the checker: uploading four ads, the AI scores the first at 78%, and the designer overrides it after one confirmation"></video><figcaption>A 16-second walkthrough. Try it on desktop to upload the sample ads, override a score and replace a file.</figcaption></figure>
+<div class="stage"><div class="sizer" id="dcc-sizer"><div class="scaler" id="dcc-scaler"><div class="frame desktop" id="dcc-frame"><div class="bar"><span>Design Confidence Checker</span><span>Delivery flow</span></div><iframe id="dcc-iframe" title="Design Confidence Checker interactive prototype" loading="lazy" data-src="checker/index.html"></iframe></div></div></div></div>
+</section>
+
+<section class="ctext cr"><div>
+<h2 class="serif">My role</h2>
+<p>On a design subscription platform, graphic designers deliver their files straight to customers. I led the design of an AI checker that reviews every final file before it goes out.</p>
+<p>I owned discovery, research and the specs, including the scoring model, working with a PM and an engineering lead. The working prototype engineering built from was made with AI, from my flows and direction.</p>
+</div></section>
+
+<section class="ctext cr"><div>
+<h2 class="serif">The problem</h2>
+<p>Customers were cancelling over mistakes we could have caught. Our analysis of quality-related cancellations kept landing on the same three things:</p>
+<ul>
+<li>Typos in delivered ads, because the final review got skipped under time pressure.</li>
+<li>Designs that drifted from the brief and missed details the client asked for.</li>
+<li>Wrong size or format: wrong dimensions, wrong file type, missing variations.</li>
+</ul>
+<p>None of these are hard to catch. But there was no checkpoint, so quality depended on design leads spot-checking by hand.</p>
+</div></section>
+
+<section class="statement cr">
+<p class="serif">AI was part of the problem.</p>
+<span>In interviews, two of the three designers said they read an AI summary or translation of the brief instead of the brief itself, and details fell out. So the answer couldn’t be a tool that polices people. It had to be an assistant they’d actually trust.</span>
+</section>
+
+<section class="ctext cr"><div>
+<h2 class="serif">How I built it</h2>
+<p>I interviewed designers and leads, then wrote the specs and scoring model with Operations so every rule had an owner. From my flows, I built a coded prototype with AI that engineering built from, and designers reviewed every error state and the copy with me before launch.</p>
+</div></section>
+
+<section class="ctext cr"><div>
+<h2 class="serif">Three decisions framed it</h2>
+<ol class="rules">
+<li><span class="meta">Where</span><p>Inside the upload designers already use, and only on final files. Never on drafts, so iteration stays free.</p></li>
+<li><span class="meta">Tone</span><p>Findings sound like a helpful lead’s comment on your file: what’s off, and how to fix it.</p></li>
+<li><span class="meta">Who decides</span><p>The designer, always. The AI can be wrong, so a person keeps the last word, and that word is recorded.</p></li>
+</ol>
+</div></section>
+
+<section class="statement small cr">
+<p class="serif">Each file passes at 90%, or a designer decides</p>
+<span>Each file is scored. At 90% or more it’s auto-checked. Below that it waits in Pending review until the designer replaces it or overrides the score. Nothing reaches the client until every file is one or the other.</span>
+</section>
+
+<section class="ctext cr"><div>
+<h3 class="serif">Six criteria, each scored on its own</h3>
+<p>A single grade tells you nothing. I wrote the scoring model so designers know exactly what to fix, and leads still get an overall score to track delivery quality.</p>
+<table class="crit">
+<thead><tr><th>Criterion</th><th>Weight</th><th>What it checks</th></tr></thead>
+<tbody>
+<tr><td>Copy compliance</td><td>30%</td><td>The client’s copy from the brief appears in the design</td></tr>
+<tr><td>Spelling and grammar</td><td>20%</td><td>Standard spelling. Brand and product names aren’t typos</td></tr>
+<tr><td>Brand colors</td><td>15%</td><td>Only colors covering 20% or more of the design count</td></tr>
+<tr><td>Brand typography</td><td>15%</td><td>Fonts come from the brand profile</td></tr>
+<tr><td>Size and dimensions</td><td>10%</td><td>Matches one of the requested sizes</td></tr>
+<tr><td>File type and format</td><td>10%</td><td>Matches one of the requested file types</td></tr>
+</tbody>
+</table>
+<p>Two details prevent false alarms: brand names never count as typos, and small accent colors don’t count against the palette. If the brief is missing data, the file isn’t punished. That weight moves to the other criteria.</p>
+</div></section>
+
+<section class="split cr">
+<figure class="fig"><img src="img/checker-a-explain.webp" alt="Tooltip on Diagnostic checks: the checker only reads the first version of brand guidelines, design text and file type fields; later edits to the brief aren’t checked"><figcaption>Fig. A: Saying plainly what the AI reads, and what it doesn’t</figcaption></figure>
+<div class="ctext-in">
+<span class="meta num">01</span>
+<h3 class="serif">Show what failed, and what the AI actually read</h3>
+<p>I scored six rules, but designers see fewer cards. With the Operations team, I grouped related rules, like copy and spelling, so designers scroll less and read less. Each card is red, yellow or green, always with words, so color never says it alone. The message names the fix, like a CTA using an unapproved hex code.</p>
+<p>A note tells designers the checker reads only the first version of the brief. If the AI can’t see something, people should know before they trust its verdict.</p>
+</div>
+</section>
+
+<section class="split rev cr">
+<div class="ctext-in">
+<span class="meta num">02</span>
+<h3 class="serif">The designer can always say no. It just isn’t silent.</h3>
+<p>A brand might use deep blue everywhere, then ask for an all-red holiday campaign. The AI will flag it, and the designer is right to ship it. Forcing compliance would only create workarounds.</p>
+<p>Override is always there, behind one confirmation, and the original score stays on record. That record lets leads coach, and tells us which rules to tune.</p>
+<p>Below 90%, a person always decides; the AI never sends or blocks a file on its own. I also designed a “Share with your lead” link, then cut it: leads already get a report of each designer’s results.</p>
+</div>
+<figure class="fig"><img src="img/checker-b-override.webp" alt="Confirmation dialog: Override AI score? The original score, 88%, stays on record. Cancel or Confirm override"><figcaption>Fig. B: One confirmation, and the score stays on record</figcaption></figure>
+</section>
+
+<section class="split cr">
+<figure class="fig"><img src="img/checker-c-replace.webp" alt="After replacing, file 1 scores 100% and is tagged Auto-checked, while file 2 is tagged Overridden"><figcaption>Fig. C: File 1 replaced and auto-checked, file 2 overridden</figcaption></figure>
+<div class="ctext-in">
+<span class="meta num">03</span>
+<h3 class="serif">Fixing one file never means redoing the batch</h3>
+<p>Ad sets come in many sizes. When one fails, the designer replaces just that file: it keeps its name, only it is rescored, and the rest keep their scores. A gate that makes you start over feels like a punishment.</p>
+</div>
+</section>
+
+<section class="split rev cr">
+<div class="ctext-in">
+<h3 class="serif">Unhappy paths, designed with designers</h3>
+<p>Each file is analyzed on its own, so one slow file never holds up the batch, and closing the tab mid-review picks up where you left off. If the analysis itself breaks, the designer can replace the file or contact support.</p>
+</div>
+<figure class="fig"><img src="img/checker-d-loading.webp" alt="Loading state: three files each marked Loading, while the first shows Running AI confidence checks"><figcaption>Fig. D: Files load one by one, each on its own</figcaption></figure>
+</section>
+
+<section class="statement small cr">
+<p class="serif">Ship what the AI gets right first</p>
+<span>A wrong flag costs more trust than a missed typo. The MVP only had checks the AI could score reliably: copy, spelling, brand colors and type, size and file type. The harder ones had to earn their place. Brief alignment and best practices wait on a structured brief and an agreed rubric, and video isn’t planned.</span>
+</section>
+
+<section class="ctext cr"><div>
+<h2 class="serif">Results</h2>
+<p>The month after launch, quality cancellations fell 60% and revision requests fell 45%. Time spent in revision fell 32%, in PostHog. It’s one month against one month, so I read it as a strong signal.</p>
+<p>In the first week, designers overrode 8% of uploaded files, matching the flags we recorded as wrong. Wrong flags and misses had the same cause: a brand profile or brief with too little information. Three designers I interviewed after release said it worked well and sped up their revisions.</p>
+</div></section>
+
+<section class="ctext cr"><div>
+<h2 class="serif">Looking back</h2>
+<p>The checker is only as good as what customers tell us. Better brand profiles would do more for accuracy than tuning the AI.</p>
+</div></section>
+
+<section class="cend cr">
+<span class="serif">End</span>
+<p class="serif">Design Confidence Checker</p>
+<img src="img/pinecone.webp" alt="" width="190" height="320">
+</section>
+
+<nav class="cnav rule cr" aria-label="Projects">
+<a class="btn" href="#home" data-go="home"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>All projects</a>
+<div class="next"><span class="meta">Next project</span><p class="serif">Subscription Management</p><a class="btn" href="#billing" data-go="billing">See project</a></div>
+</nav>
+</main>
+<!-- CASE STUDY: SUBSCRIPTION MANAGEMENT -->
+<main class="page case" id="billing">
+<section class="chero">
+<nav class="nav"><a href="#home" data-go="home">Clara Ferreira</a><a href="#about" data-go="about">About</a><a href="#contact" data-contact="">Contact</a><a href="Clara-Ferreira-Resume.pdf" target="_blank" rel="noopener" aria-label="Resume, PDF (opens in a new tab)">Resume <svg class="ext" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></nav>
+<div class="chead">
+<a class="back" href="#home" data-go="home"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>All projects</a>
+<h1 class="serif">Fewer failed payments, and billing built to grow with every new service</h1>
+<dl class="cmeta">
+<div><dt>Role</dt><dd>Design Lead</dd></div>
+<div><dt>Team</dt><dd>Product, Engineering, Billing team</dd></div>
+<div><dt>Platform</dt><dd>Internal console, desktop and mobile</dd></div>
+<div><dt>Status</dt><dd>Live, with more phases rolling out</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="stats cr" aria-label="Results">
+<div><p class="serif">−82%</p><span>failed payments</span></div>
+<div><p class="serif">−84%</p><span>accounts in dunning</span></div>
+<div><p class="serif">−41%</p><span>manual billing tickets</span></div>
+</section>
+
+<section class="proto top cr" id="billing-proto">
+<div class="proto-head">
+<h2 class="serif">Try the console</h2>
+<p>Open an account, check its payment methods, change its plan, or walk through a dunning case. Names and figures in the prototype are fictional.</p>
+<div class="dev" role="group" aria-label="Prototype size"><button class="btn on" type="button" data-dev="desktop">Desktop</button><button class="btn" type="button" data-dev="mobile">Mobile</button></div>
+</div>
+<div class="stage"><div class="sizer" id="proto-sizer"><div class="scaler" id="proto-scaler"><div class="frame desktop" id="proto-frame"><div class="bar"><span>Subscription Management</span><span>Billing console</span></div><iframe id="proto-iframe" title="Subscription Management interactive prototype" loading="lazy" data-src="billing/index.html"></iframe></div></div></div></div>
+</section>
+
+<section class="ctext cr"><div>
+<h2 class="serif">My role</h2>
+<p>I led design, from the first session with the billing team to the specs engineering built from. I worked with product and engineering, and the billing team showed us every case they handled by hand.</p>
+<p>We reviewed a working console with them early, so their feedback shaped the flows. Each decision became a business rule, like how many payment methods an account can hold and in what order they’re charged. The interactive prototype was built with AI, from my designs and direction.</p>
+</div></section>
+
+<section class="ctext cr"><div>
+<h2 class="serif">The problem</h2>
+<p>Stripe could charge a card. When a charge failed, our billing team picked it up by hand, and so did every plan that didn’t fit Stripe’s rules.</p>
+</div></section>
+
+<section class="statement small cr">
+<p class="serif">Two problems worth solving</p>
+<span>Out of everything the billing team handled by hand, two problems mattered most to the business.</span>
+</section>
+
+<section class="split cr">
+<figure class="fig"><img src="img/billing-a-methods.webp" alt="Payment methods tab for one account: a default card, backup method 1 as a bank account (ACH) and backup method 2 as a card, each noting when it is used"><figcaption>Fig. A: A default method and two backups, charged in order</figcaption></figure>
+<div class="ctext-in">
+<span class="meta num">01</span>
+<h3 class="serif">One card failing shouldn’t fail the payment</h3>
+<p>Accounts can now keep up to three payment methods: a default and two backups, by card or bank account. When a charge fails, the next method is tried automatically, before the account ever reaches dunning.</p>
+<p class="hit"><span class="serif">−84%</span> accounts in dunning</p>
+</div>
+</section>
+
+<section class="split rev cr">
+<div class="ctext-in">
+<span class="meta num">02</span>
+<h3 class="serif">Plans built from parts</h3>
+<p>The business was expanding past its current plans, and the old setup couldn’t take a new service without rebuilding billing around it. In the new hub, plans, add-ons and coupons are separate building blocks, so a new service becomes a new plan instead of a new project.</p>
+</div>
+<figure class="fig"><img src="img/billing-b-plans.webp" alt="Plans screen with five plan cards, each listing design types and per-slot pricing for self-managed and fully-managed support, and a New plan button"><figcaption>Fig. B: Plans, each with its own pricing per slot and support level</figcaption></figure>
+</section>
+
+<figure class="fig wide cr"><img src="img/billing-c-change.webp" alt="Change subscription screen: four plan cards with Pro selected, and a sidebar with slot stepper, management style, add-ons and the total due today"><figcaption>Fig. C: Changing a plan, with the total recalculated on every choice</figcaption></figure>
+
+<section class="ctext cr"><div>
+<h3 class="serif">Reusing what customers already know</h3>
+<p>To change a plan on someone’s behalf, the billing team uses the same builder customers see. The total updates with every choice, and Confirm stays off until something actually changes.</p>
+</div></section>
+
+<section class="split cr">
+<figure class="fig"><img src="img/billing-d-dunning.webp" alt="Dunning details for one account: payment failed badge, amount due, status, attempts, account health bar and a timeline of notices and retries"><figcaption>Fig. D: One dunning case, from first notice to next retry</figcaption></figure>
+<div class="ctext-in">
+<h3 class="serif">When every method fails</h3>
+<p>The account enters a recovery sequence the team configures: reminders and retries, with a timeline of what happened and what comes next. Fewer accounts land here now, and the ones that do don’t need a support ticket.</p>
+</div>
+</section>
+
+<section class="statement small cr">
+<p class="serif">A way out before cancelling</p>
+<span>Cancelling starts with a choice: leave, or move to a lighter Pause plan that keeps the account alive.</span>
+</section>
+
+<section class="split phones-row cr">
+<div class="phones">
+<figure class="fig"><img src="img/billing-e-accounts-mobile.webp" alt="Phone view of Subscription management with the accounts table shown as stacked cards"><figcaption>Fig. E: Accounts as cards</figcaption></figure>
+<figure class="fig"><img src="img/billing-f-overview-mobile.webp" alt="Phone view of an account with Change subscription as a full-width button and scrolling tabs"><figcaption>Fig. F: Account overview</figcaption></figure>
+</div>
+<div class="ctext-in">
+<h3 class="serif">Still usable on a phone</h3>
+<p>Tables become cards and tabs scroll instead of wrapping. Same console, real breakpoints.</p>
+</div>
+</section>
+
+<section class="ctext cr"><div>
+<h2 class="serif">Small rules that kept it consistent</h2>
+<ol class="rules">
+<li><span class="meta">Buttons</span><p>One primary action per view, labeled with exactly what it does: “Confirm subscription change”, never “Submit”.</p></li>
+<li><span class="meta">Status</span><p>Color only ever means status. A badge is never colored for emphasis, so an account and its invoices always agree.</p></li>
+<li><span class="meta">Proration</span><p>The unused-time credit and the new charge appear before the total, because a total on its own invites a support ticket.</p></li>
+</ol>
+</div></section>
+
+<section class="cend cr">
+<span class="serif">End</span>
+<p class="serif">Subscription Management</p>
+<img src="img/pinecone.webp" alt="" width="190" height="320">
+</section>
+
+<nav class="cnav rule cr" aria-label="Projects">
+<a class="btn" href="#home" data-go="home"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>All projects</a>
+<div class="next"><span class="meta">Next project</span><p class="serif">Design Confidence Checker</p><a class="btn" href="#checker" data-go="checker">See project</a></div>
+</nav>
+</main>
+
+
+<footer class="rule" id="contact">
+<div class="who"><p class="ask">Hiring for an AI product? I’d love to hear about it.</p><span class="me">Clara Ferreira</span><span class="where">João Pessoa, Brazil · Remote, US time-zone friendly</span><a class="sel" href="mailto:claraferreira.pd@gmail.com">claraferreira.pd@gmail.com</a><button class="btn copy" id="copy-email" type="button" aria-live="polite">Copy email</button></div>
+<div class="links"><a href="https://www.linkedin.com/in/clara-ferreira-santana/" target="_blank" rel="noopener">LinkedIn</a><a href="Clara-Ferreira-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
+<img class="fimg" src="img/footer-leaf.webp" alt=""><img class="fimg fpine" src="img/pinecone.webp" alt="" width="190" height="320">
+</footer>
+</div>
+
+<script>
+function show(p){document.body.setAttribute('data-page',p);document.querySelectorAll('.page').forEach(function(e){e.classList.toggle('on',e.id===p)});window.scrollTo({top:0,behavior:'instant'});placeStick();reveal();swapShot();if(p==='billing'){loadProto();requestAnimationFrame(fitProto)}if(p==='checker'){loadDcc();requestAnimationFrame(fitDcc)}}
+var busy=false,veil=document.querySelector('.veil');
+function go(p){
+  var out=document.querySelector('.page.on');
+  if(!out){var f=document.getElementById(p);show(p);f.classList.add('boot');return}
+  if(busy||out.id===p)return;
+  if(reduce){show(p);return}
+  busy=true;out.classList.remove('boot');out.classList.add('leave');veil.classList.add('on');
+  setTimeout(function(){
+    out.classList.remove('leave');
+    var inn=document.getElementById(p);inn.classList.add('enter');
+    show(p);void inn.offsetWidth;
+    requestAnimationFrame(function(){inn.classList.add('go');veil.classList.remove('on')});
+    setTimeout(function(){inn.classList.remove('enter','go');busy=false;placeStick()},320);
+  },160);
+}
+/* soft reveal on scroll */
+var io=null,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function reveal(){
+  if(reduce||!('IntersectionObserver' in window))return;
+  if(io)io.disconnect();
+  io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  var pg=document.querySelector('.page.on');if(!pg)return;
+  var els=[].slice.call(pg.querySelectorAll('.row,.bio p,.cr')).concat([].slice.call(document.querySelectorAll('footer > *')));
+  var vh=window.innerHeight;
+  els.forEach(function(el,i){el.classList.remove('rv','in');el.style.transitionDelay='';
+    if(el.getBoundingClientRect().top<vh)return; /* already on screen: leave as is */
+    if(el.parentNode.tagName==='FOOTER')el.style.transitionDelay=(i%3)*0.03+'s';
+    el.classList.add('rv');io.observe(el)});
+}
+function route(){var h=location.hash.slice(1),el=h&&document.getElementById(h);if(el&&el.classList.contains('page'))go(h);else if(!document.querySelector('.page.on'))go('home')}
+/* live prototype embed: loads on first visit to the case study, scaled to fit */
+var protoLoaded=false;
+function loadProto(){if(protoLoaded)return;var f=document.getElementById('proto-iframe');if(!f)return;f.src=f.getAttribute('data-src');protoLoaded=true;if(window.innerWidth<700){var mb=document.querySelector('[data-dev=mobile]');if(mb)mb.click()}}
+function fitProto(){var st=document.querySelector('#billing .stage');if(!st||st.offsetParent===null)return;
+  var fr=document.getElementById('proto-frame'),sz=document.getElementById('proto-sizer'),sc=document.getElementById('proto-scaler');
+  sc.style.transform='none';var w=fr.offsetWidth,h=fr.offsetHeight;if(!w)return;var s=Math.min(1,st.clientWidth/w);
+  sz.style.width=Math.round(w*s)+'px';sz.style.height=Math.round(h*s)+'px';sc.style.transform='scale('+s+')'}
+window.addEventListener('resize',fitProto);
+/* checker prototype: separate static files in /checker, scaled to fit */
+function loadDcc(){if(window.innerWidth<700){playDemo();return}var f=document.getElementById('dcc-iframe');if(f&&!f.getAttribute('src'))f.setAttribute('src',f.getAttribute('data-src'))}
+function fitDcc(){var st=document.querySelector('#checker .stage');if(!st||st.offsetParent===null)return;
+  var fr=document.getElementById('dcc-frame'),sz=document.getElementById('dcc-sizer'),sc=document.getElementById('dcc-scaler');
+  sc.style.transform='none';var w=fr.offsetWidth,h=fr.offsetHeight;if(!w)return;var k=Math.min(1,st.clientWidth/w);
+  sz.style.width=Math.round(w*k)+'px';sz.style.height=Math.round(h*k)+'px';sc.style.transform='scale('+k+')'}
+window.addEventListener('resize',function(){if(document.getElementById('checker').classList.contains('on'))loadDcc();fitDcc()});
+/* phones get a short recording instead of the shrunken prototype; it only autoplays when motion is welcome */
+function playDemo(){var v=document.querySelector('.page.on .demo video');if(!v)return;
+  if(reduce){v.controls=true;return}
+  try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.controls=true})}catch(_){v.controls=true}}
+document.querySelectorAll('[data-dev]').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('[data-dev]').forEach(function(x){x.classList.toggle('on',x===b)});
+  var fr=document.getElementById('proto-frame'),d=b.getAttribute('data-dev');fr.classList.toggle('mobile',d==='mobile');fr.classList.toggle('desktop',d==='desktop');fitProto()})});
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-contact]');if(c){e.preventDefault();window.scrollTo({top:document.getElementById('contact').offsetTop,behavior:'smooth'});return}
+  var g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.getAttribute('data-go'));try{history.replaceState(null,'','#'+g.getAttribute('data-go'))}catch(_){}}
+});
+document.getElementById('copy-email').addEventListener('click',function(){var b=this,t='claraferreira.pd@gmail.com';
+  function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy email'},1600)}
+  try{navigator.clipboard.writeText(t).then(done,function(){sel()})}catch(_){sel()}
+  function sel(){var a=document.querySelector('footer .who a.sel');var r=document.createRange();r.selectNodeContents(a);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?'Selected. Press ⌘C to copy':'Selected. Press Ctrl+C to copy'}
+});
+function placeStick(){document.querySelectorAll('.page').forEach(function(p){var s=p.querySelector('.img-space'),st=p.querySelector('.stick'),im=st&&st.querySelector('.img');if(!s||!st)return;
+  if(getComputedStyle(s).display==='none'){st.style.top='';return}
+  /* start where the design puts it, but lift it so the whole photo fits in the first screen */
+  var h=im?im.getBoundingClientRect().height:398,pageTop=p.getBoundingClientRect().top+window.scrollY,fit=window.innerHeight-h-20-pageTop;
+  st.style.top=Math.max(60,Math.min(s.offsetTop,fit))+'px'})}
+/* home and about: the portrait crossfades into the image of the project or hobby that reached the pinned title */
+function swapShot(){var pg=document.querySelector('.page.on');if(!pg||!pg.querySelector('.stick .alt'))return;
+  var hd=pg.querySelector('.grp>h2'),y=(hd?hd.offsetHeight:0)+110,cur='',ps=pg.querySelectorAll('[data-shot],.proj');
+  ps.forEach(function(a){if(a.getBoundingClientRect().top<y)cur=a.getAttribute('data-shot')||''});
+  if(ps.length&&ps[ps.length-1].getBoundingClientRect().bottom<y)cur='';
+  pg.querySelectorAll('.stick .alt').forEach(function(i){var on=i.getAttribute('data-for')===cur;i.classList.toggle('on',on);if(i.tagName==='VIDEO')playIf(i,on)});
+  var ph=pg.querySelector('.stick .ph');if(ph)ph.classList.toggle('shot',!!cur)}
+/* project recordings play only while shown, and never by themselves under reduced motion */
+function playIf(v,on){if(!on||reduce){if(!v.paused)v.pause();return}if(v.paused){try{var r=v.play();if(r&&r.catch)r.catch(function(){})}catch(_){}}}
+if('IntersectionObserver' in window){var vio=new IntersectionObserver(function(es){es.forEach(function(e){playIf(e.target,e.isIntersecting&&e.target.offsetParent!==null)})},{threshold:.4});
+  document.querySelectorAll('.proj video.thumb-proj').forEach(function(v){vio.observe(v)})}
+window.addEventListener('scroll',swapShot,{passive:true});window.addEventListener('resize',swapShot);
+window.addEventListener('hashchange',function(){setTimeout(swapShot,50)});
+window.addEventListener('hashchange',route);window.addEventListener('resize',placeStick);route();placeStick();
+if(document.fonts)document.fonts.ready.then(placeStick);
+</script>
+
+</body>
+</html>

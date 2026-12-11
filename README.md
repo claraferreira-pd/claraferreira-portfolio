@@ -2,28 +2,27 @@
 
 Personal portfolio of Clara Ferreira, Product Designer (fintech, payments and SaaS).
 
-The site is a single self-contained `index.html`: Home, About and two case studies (Design Confidence Checker and Subscription Management), each with a live, clickable prototype. Names and figures inside the prototype are fictional.
+The site is a handful of static files served by Vercel: Home, About and two case studies (Design Confidence Checker and Subscription Management), each with a live, clickable prototype. Names and figures inside the prototypes are fictional.
 
 ## Structure
 
 ```
-index.html                  built site (open it in a browser, or serve it with GitHub Pages)
-scripts/build.py            builds index.html from src/
-src/template.html           Home, About, footer, styles and page logic
-src/case-billing.html       Subscription Management case study
-src/case-billing.css        case study styles
-src/case-dcc.html          Design Confidence Checker case study (+ case-dcc.css)
-src/prototype/checker/      checker prototype, copied to /checker by the build
-src/prototype/              interactive billing console embedded in the case study
-src/img/, src/assets/       photos, screenshots and company logos
+index.html                  built site: every page, styles and page logic
+img/                        photos, screenshots, logos and project recordings
+billing/index.html          Subscription Management prototype
+checker/                    Design Confidence Checker prototype
+Clara-Ferreira-Resume.pdf   resume linked from the menu and footer
+scripts/build.py            copies src/ into the files above
+src/                        the files you edit (index.html, img/, billing/, prototype/checker/, resume)
+.ux-profile.md, CLAUDE.md   design rules for UI work (look, accessibility, voice, icons)
 ```
 
 ## Editing
 
 1. Change files in `src/`.
 2. Run `python3 scripts/build.py` (Python 3.8+, no dependencies).
-3. Commit both your `src/` changes and the rebuilt `index.html`.
+3. Commit both your `src/` changes and the rebuilt files at the root.
 
-## Publishing with GitHub Pages
+## Publishing
 
-Settings → Pages → Deploy from a branch → `main` / root. The site is served from `index.html`.
+Vercel deploys the repository root on every push to `main`. Pull requests get a preview link.
